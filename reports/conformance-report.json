@@ -1,0 +1,750 @@
+{
+  "ok": true,
+  "fields": [
+    "case_id",
+    "institution_code",
+    "project_code",
+    "patient_ref",
+    "catalog_version",
+    "original_amount",
+    "waiver_amount",
+    "payable_amount",
+    "basis_clause",
+    "source_line_no"
+  ],
+  "paths": [
+    "his_readonly_view",
+    "regional_catalog_http",
+    "xlsx_file_drop"
+  ],
+  "records": [
+    {
+      "subject_key": "脱敏居民-201 × PRJ-EX-001 × CAT-EX-B",
+      "left": {
+        "source": "xlsx_file_drop",
+        "key": "脱敏居民-201 × PRJ-EX-001 × CAT-EX-B"
+      },
+      "right": {
+        "source": "his_readonly_view",
+        "key": "脱敏居民-201 × PRJ-EX-001 × （未取到）"
+      },
+      "fields": [
+        {
+          "field": "case_id",
+          "label_zh": "条目编号",
+          "kind": "identity",
+          "left": "CASE-L0004",
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "institution_code",
+          "label_zh": "机构编码",
+          "kind": "identity",
+          "left": "H-EXEMPLAR-01",
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "project_code",
+          "label_zh": "项目编码",
+          "kind": "identity",
+          "left": "PRJ-EX-001",
+          "right": "PRJ-EX-001",
+          "status": "consistent",
+          "note_zh": null
+        },
+        {
+          "field": "patient_ref",
+          "label_zh": "居民标识",
+          "kind": "identity",
+          "left": "脱敏居民-201",
+          "right": "脱敏居民-201",
+          "status": "consistent",
+          "note_zh": null
+        },
+        {
+          "field": "catalog_version",
+          "label_zh": "互认目录版本",
+          "kind": "identity",
+          "left": "CAT-EX-B",
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "original_amount",
+          "label_zh": "原价",
+          "kind": "amount",
+          "left": 12000,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "waiver_amount",
+          "label_zh": "减免金额",
+          "kind": "amount",
+          "left": 12000,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "payable_amount",
+          "label_zh": "收费金额",
+          "kind": "amount",
+          "left": 0,
+          "right": 0,
+          "status": "consistent",
+          "note_zh": null
+        },
+        {
+          "field": "basis_clause",
+          "label_zh": "依据条款号",
+          "kind": "derived",
+          "left": null,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "source_line_no",
+          "label_zh": "原文行号",
+          "kind": "derived",
+          "left": 4,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        }
+      ],
+      "provenance": [
+        {
+          "field": "case_id",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "institution_code",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "project_code",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "project_code",
+          "source": "his_readonly_view"
+        },
+        {
+          "field": "patient_ref",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "patient_ref",
+          "source": "his_readonly_view"
+        },
+        {
+          "field": "catalog_version",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "original_amount",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "waiver_amount",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "payable_amount",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "payable_amount",
+          "source": "his_readonly_view"
+        },
+        {
+          "field": "basis_clause",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "source_line_no",
+          "source": "xlsx_file_drop"
+        }
+      ]
+    },
+    {
+      "subject_key": "脱敏居民-202 × PRJ-EX-002 × CAT-EX-B",
+      "left": {
+        "source": "xlsx_file_drop",
+        "key": "脱敏居民-202 × PRJ-EX-002 × CAT-EX-B"
+      },
+      "right": {
+        "source": "his_readonly_view",
+        "key": "脱敏居民-202 × PRJ-EX-002 × （未取到）"
+      },
+      "fields": [
+        {
+          "field": "case_id",
+          "label_zh": "条目编号",
+          "kind": "identity",
+          "left": "CASE-L0005",
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "institution_code",
+          "label_zh": "机构编码",
+          "kind": "identity",
+          "left": "H-EXEMPLAR-01",
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "project_code",
+          "label_zh": "项目编码",
+          "kind": "identity",
+          "left": "PRJ-EX-002",
+          "right": "PRJ-EX-002",
+          "status": "consistent",
+          "note_zh": null
+        },
+        {
+          "field": "patient_ref",
+          "label_zh": "居民标识",
+          "kind": "identity",
+          "left": "脱敏居民-202",
+          "right": "脱敏居民-202",
+          "status": "consistent",
+          "note_zh": null
+        },
+        {
+          "field": "catalog_version",
+          "label_zh": "互认目录版本",
+          "kind": "identity",
+          "left": "CAT-EX-B",
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "original_amount",
+          "label_zh": "原价",
+          "kind": "amount",
+          "left": 3500,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "waiver_amount",
+          "label_zh": "减免金额",
+          "kind": "amount",
+          "left": 0,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "payable_amount",
+          "label_zh": "收费金额",
+          "kind": "amount",
+          "left": 3500,
+          "right": 3500,
+          "status": "consistent",
+          "note_zh": null
+        },
+        {
+          "field": "basis_clause",
+          "label_zh": "依据条款号",
+          "kind": "derived",
+          "left": null,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "source_line_no",
+          "label_zh": "原文行号",
+          "kind": "derived",
+          "left": 5,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        }
+      ],
+      "provenance": [
+        {
+          "field": "case_id",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "institution_code",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "project_code",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "project_code",
+          "source": "his_readonly_view"
+        },
+        {
+          "field": "patient_ref",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "patient_ref",
+          "source": "his_readonly_view"
+        },
+        {
+          "field": "catalog_version",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "original_amount",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "waiver_amount",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "payable_amount",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "payable_amount",
+          "source": "his_readonly_view"
+        },
+        {
+          "field": "basis_clause",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "source_line_no",
+          "source": "xlsx_file_drop"
+        }
+      ]
+    },
+    {
+      "subject_key": "脱敏居民-203 × PRJ-EX-001 × CAT-EX-B",
+      "left": {
+        "source": "xlsx_file_drop",
+        "key": "脱敏居民-203 × PRJ-EX-001 × CAT-EX-B"
+      },
+      "right": {
+        "source": "his_readonly_view",
+        "key": "脱敏居民-203 × PRJ-EX-001 × （未取到）"
+      },
+      "fields": [
+        {
+          "field": "case_id",
+          "label_zh": "条目编号",
+          "kind": "identity",
+          "left": "CASE-L0006",
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "institution_code",
+          "label_zh": "机构编码",
+          "kind": "identity",
+          "left": "H-EXEMPLAR-01",
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "project_code",
+          "label_zh": "项目编码",
+          "kind": "identity",
+          "left": "PRJ-EX-001",
+          "right": "PRJ-EX-001",
+          "status": "consistent",
+          "note_zh": null
+        },
+        {
+          "field": "patient_ref",
+          "label_zh": "居民标识",
+          "kind": "identity",
+          "left": "脱敏居民-203",
+          "right": "脱敏居民-203",
+          "status": "consistent",
+          "note_zh": null
+        },
+        {
+          "field": "catalog_version",
+          "label_zh": "互认目录版本",
+          "kind": "identity",
+          "left": "CAT-EX-B",
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "original_amount",
+          "label_zh": "原价",
+          "kind": "amount",
+          "left": 12000,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "waiver_amount",
+          "label_zh": "减免金额",
+          "kind": "amount",
+          "left": 6000,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "payable_amount",
+          "label_zh": "收费金额",
+          "kind": "amount",
+          "left": 6000,
+          "right": 6000,
+          "status": "consistent",
+          "note_zh": null
+        },
+        {
+          "field": "basis_clause",
+          "label_zh": "依据条款号",
+          "kind": "derived",
+          "left": null,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "source_line_no",
+          "label_zh": "原文行号",
+          "kind": "derived",
+          "left": 6,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        }
+      ],
+      "provenance": [
+        {
+          "field": "case_id",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "institution_code",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "project_code",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "project_code",
+          "source": "his_readonly_view"
+        },
+        {
+          "field": "patient_ref",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "patient_ref",
+          "source": "his_readonly_view"
+        },
+        {
+          "field": "catalog_version",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "original_amount",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "waiver_amount",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "payable_amount",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "payable_amount",
+          "source": "his_readonly_view"
+        },
+        {
+          "field": "basis_clause",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "source_line_no",
+          "source": "xlsx_file_drop"
+        }
+      ]
+    },
+    {
+      "subject_key": "脱敏居民-204 × PRJ-EX-003 × CAT-EX-B",
+      "left": {
+        "source": "xlsx_file_drop",
+        "key": "脱敏居民-204 × PRJ-EX-003 × CAT-EX-B"
+      },
+      "right": {
+        "source": "his_readonly_view",
+        "key": "脱敏居民-204 × PRJ-EX-003 × （未取到）"
+      },
+      "fields": [
+        {
+          "field": "case_id",
+          "label_zh": "条目编号",
+          "kind": "identity",
+          "left": "CASE-L0007",
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "institution_code",
+          "label_zh": "机构编码",
+          "kind": "identity",
+          "left": "H-EXEMPLAR-01",
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "project_code",
+          "label_zh": "项目编码",
+          "kind": "identity",
+          "left": "PRJ-EX-003",
+          "right": "PRJ-EX-003",
+          "status": "consistent",
+          "note_zh": null
+        },
+        {
+          "field": "patient_ref",
+          "label_zh": "居民标识",
+          "kind": "identity",
+          "left": "脱敏居民-204",
+          "right": "脱敏居民-204",
+          "status": "consistent",
+          "note_zh": null
+        },
+        {
+          "field": "catalog_version",
+          "label_zh": "互认目录版本",
+          "kind": "identity",
+          "left": "CAT-EX-B",
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "original_amount",
+          "label_zh": "原价",
+          "kind": "amount",
+          "left": 18000,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "waiver_amount",
+          "label_zh": "减免金额",
+          "kind": "amount",
+          "left": 18000,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "payable_amount",
+          "label_zh": "收费金额",
+          "kind": "amount",
+          "left": 0,
+          "right": 0,
+          "status": "consistent",
+          "note_zh": null
+        },
+        {
+          "field": "basis_clause",
+          "label_zh": "依据条款号",
+          "kind": "derived",
+          "left": null,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        },
+        {
+          "field": "source_line_no",
+          "label_zh": "原文行号",
+          "kind": "derived",
+          "left": 7,
+          "right": null,
+          "status": "not_compared",
+          "note_zh": "区域平台 xlsx 文件投递给出这个字段，院内 HIS 只读视图不产出它——只产一条的字段不参与跨路比对"
+        }
+      ],
+      "provenance": [
+        {
+          "field": "case_id",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "institution_code",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "project_code",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "project_code",
+          "source": "his_readonly_view"
+        },
+        {
+          "field": "patient_ref",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "patient_ref",
+          "source": "his_readonly_view"
+        },
+        {
+          "field": "catalog_version",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "original_amount",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "waiver_amount",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "payable_amount",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "payable_amount",
+          "source": "his_readonly_view"
+        },
+        {
+          "field": "basis_clause",
+          "source": "xlsx_file_drop"
+        },
+        {
+          "field": "source_line_no",
+          "source": "xlsx_file_drop"
+        }
+      ]
+    }
+  ],
+  "findings": [],
+  "coverage": {
+    "case_id": {
+      "observed_in": [
+        "xlsx_file_drop"
+      ],
+      "not_observed_in": [
+        "his_readonly_view",
+        "regional_catalog_http"
+      ]
+    },
+    "institution_code": {
+      "observed_in": [
+        "xlsx_file_drop"
+      ],
+      "not_observed_in": [
+        "his_readonly_view",
+        "regional_catalog_http"
+      ]
+    },
+    "project_code": {
+      "observed_in": [
+        "his_readonly_view",
+        "xlsx_file_drop",
+        "regional_catalog_http"
+      ],
+      "not_observed_in": []
+    },
+    "patient_ref": {
+      "observed_in": [
+        "his_readonly_view",
+        "xlsx_file_drop"
+      ],
+      "not_observed_in": [
+        "regional_catalog_http"
+      ]
+    },
+    "catalog_version": {
+      "observed_in": [
+        "xlsx_file_drop",
+        "regional_catalog_http"
+      ],
+      "not_observed_in": [
+        "his_readonly_view"
+      ]
+    },
+    "original_amount": {
+      "observed_in": [
+        "xlsx_file_drop"
+      ],
+      "not_observed_in": [
+        "his_readonly_view",
+        "regional_catalog_http"
+      ]
+    },
+    "waiver_amount": {
+      "observed_in": [
+        "xlsx_file_drop"
+      ],
+      "not_observed_in": [
+        "his_readonly_view",
+        "regional_catalog_http"
+      ]
+    },
+    "payable_amount": {
+      "observed_in": [
+        "his_readonly_view",
+        "xlsx_file_drop"
+      ],
+      "not_observed_in": [
+        "regional_catalog_http"
+      ]
+    },
+    "basis_clause": {
+      "observed_in": [
+        "xlsx_file_drop"
+      ],
+      "not_observed_in": [
+        "his_readonly_view",
+        "regional_catalog_http"
+      ]
+    },
+    "source_line_no": {
+      "observed_in": [
+        "xlsx_file_drop"
+      ],
+      "not_observed_in": [
+        "his_readonly_view",
+        "regional_catalog_http"
+      ]
+    }
+  },
+  "summary": {
+    "subjects": 8,
+    "compared_pairs": 4,
+    "compared_fields": 12,
+    "violations": 0,
+    "business_differences": 0,
+    "notes": 0
+  }
+}

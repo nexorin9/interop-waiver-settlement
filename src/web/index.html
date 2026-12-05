@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>互认减免结算 · 实时工作台</title>
+    <link rel="stylesheet" href="../../design-system/default/tokens.css" />
+    <link rel="stylesheet" href="styles/app.css" />
+  </head>
+  <body>
+    <!--
+      主屏灰度骨架（Task 3）。
+      只放静态示例数据，不连业务逻辑：批次列表、步骤轨迹条、核对表位、
+      详情抽屉位，以及一页「交互状态样板」把七态摆出来，供后续功能任务填内容。
+      样式一律走 design-system/default/tokens.css，禁裸色值 / 裸字号。
+    -->
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="app-header__brand">
+          <h1 class="app-header__title">互认减免结算</h1>
+          <p class="app-header__desc">
+            区域平台下发的检查检验互认减免明细，逐条核对、留痕依据、幂等提交
+          </p>
+          <p class="app-header__tag">
+            <span class="tag">实时工作台</span>
+            <span class="app-header__note">批次落进投递目录即自动接手 · 页面自动刷新</span>
+          </p>
+        </div>
+        <div class="app-header__actions" id="submit-area">
+          <!--
+            提交按钮与原因行（实时工作台⑤）：整块由 app.js 重画，
+            所以事件挂在容器 #submit-area 上做委托（按钮本身会被替换）。
+            禁用态是业务态：按钮灰着时，原因行必须写清还差几条、缺哪个岗位。
+          -->
+          <button class="btn btn--primary" type="button" disabled aria-disabled="true" id="submit-settlement">
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-send" /></svg>
+            提交区域平台
+          </button>
+          <p class="reason-line" id="submit-reason" data-tone="blocked">
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-info" /></svg>
+            <span class="reason-line__text">还没有批次：投进来的明细若有差异会逐条待确认，签齐两个岗位才能提交</span>
+          </p>
+        </div>
+      </header>
+
+      <div class="app-body">
+        <!-- 左：批次列表（次级信息，240px 固定） -->
+        <aside class="sidebar">
+          <div class="sidebar__head">
+            <h2 class="sidebar__title">
+              <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-list-checks" /></svg>
+              结算批次
+            </h2>
+            <button class="btn btn--ghost btn--sm" type="button" id="batch-refresh">
+              <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-refresh-cw" /></svg>
+              刷新
+            </button>
+          </div>
+
+          <!--
+            实时通道状态：连上 / 连接中 / 重连中。
+            断线时这里写明「在重连、第几次」，免得操作的人以为页面坏了。
+          -->
+          <p class="stream-state" id="stream-state" data-state="connecting">
+            <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-loader-circle" /></svg>
+            <span id="stream-state-text">正在连接实时通道…</span>
+          </p>
+
+          <!-- 加载态：首帧还没回来时摆骨架，不摆空白 -->
+          <div class="skeleton-group state-block" id="batch-loading" data-state="loading" hidden aria-hidden="true">
+            <div class="skeleton skeleton--title"></div>
+            <div class="skeleton skeleton--row"></div>
+            <div class="skeleton skeleton--row"></div>
+            <div class="skeleton skeleton--row"></div>
+          </div>
+
+          <!-- 批次列表：数据来自 GET /api/v1/batches，由 SSE 推送触发重画 -->
+          <ul class="batch-list" id="batch-list" aria-live="polite"></ul>
+
+          <!--
+            空态：必须给出下一步动作。
+            「暂无数据」四个字等于让操作的人自己猜该干什么——这里写清楚
+            把文件投进哪个目录、服务会自动接手。
+          -->
+          <div class="empty-state state-block" id="batch-empty" data-state="empty">
+            <svg class="icon empty-state__icon" aria-hidden="true"><use href="icons/sprite.svg#icon-inbox" /></svg>
+            <p class="empty-state__title">
+              把区域平台下发的互认减免明细 xlsx 投进 ./inbox/waiver/，服务会自动接手
+            </p>
+            <p class="empty-state__desc" id="batch-empty-desc">
+              投递目录里还没有批次文件 · 服务会在文件落稳后自动接手并跑完八步
+            </p>
+          </div>
+
+          <!--
+            错态：三类错各有各的处置动作（凭据失效 / 目录版本被清理 /
+            院内侧未取到），由 app.js 按后端固定错误码分类后整块重画。
+          -->
+          <div class="error-state state-block" id="batch-error" data-state="error" data-error-kind="unknown" hidden>
+            <svg class="icon error-state__icon" aria-hidden="true"><use href="icons/sprite.svg#icon-triangle-alert" /></svg>
+            <div class="error-state__body">
+              <p class="error-state__title">批次列表读不到</p>
+              <p class="error-state__desc" id="batch-error-desc">
+                读接口没回数据，正在重试。
+              </p>
+              <button class="btn btn--secondary btn--sm" type="button" id="batch-retry">
+                <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-refresh-cw" /></svg>
+                重新取数
+              </button>
+            </div>
+          </div>
+
+          <!--
+            经办人署名 + 破坏性操作（实时工作台⑥）。
+            撤回确认必须署名（没署名的撤回事后无从追责），所以署名框放在
+            按钮旁边，不是藏在设置里。
+          -->
+          <div class="sidebar__operator">
+            <label class="field-select" for="operator-name">
+              <span class="field-select__label">经办人署名</span>
+              <input
+                class="field"
+                id="operator-name"
+                type="text"
+                placeholder="姓名（撤回确认必须署名）"
+                aria-label="经办人署名"
+              />
+            </label>
+            <label class="field-select" for="operator-role">
+              <span class="field-select__label">岗位</span>
+              <select class="field" id="operator-role" aria-label="经办人岗位">
+                <option value="医保办对账岗">医保办对账岗</option>
+                <option value="财务科结算岗">财务科结算岗</option>
+              </select>
+            </label>
+          </div>
+          <div class="sidebar__actions">
+            <button class="btn btn--ghost btn--sm" type="button" id="batch-withdraw">
+              <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-circle-minus" /></svg>
+              撤回本批确认
+            </button>
+            <button class="btn btn--ghost btn--sm" type="button" id="batch-rerun">
+              <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-refresh-cw" /></svg>
+              重跑本批
+            </button>
+          </div>
+        </aside>
+
+        <!-- 中：工作区，主角是步骤轨迹条 -->
+        <main class="workspace">
+          <section class="card card--trace" aria-labelledby="trace-title">
+            <div class="card__head">
+              <div>
+                <h2 class="card__title" id="trace-title">
+                  <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-list-checks" /></svg>
+                  步骤轨迹
+                </h2>
+                <p class="card__desc">
+                  8 步顺序执行；「跳过」与「失败」是两回事——跳过是本批不适用，失败是本批出了问题
+                </p>
+                <p class="card__note" id="trace-note">
+                  还没有批次：把区域平台下发的互认减免明细 xlsx 投进 ./inbox/waiver/，服务会自动接手
+                </p>
+              </div>
+              <div class="card__meta">
+                <span class="tag tag--mono" id="trace-batch">未选批次</span>
+              </div>
+            </div>
+
+            <!--
+              八步骨架：步骤名与顺序取自流程定义 config/waiver-flow.yaml，
+              初始状态一律「未开始」——还没跑的步骤就是未开始，不摆假的
+              「已完成 1.2s」。真实状态由 app.js 按批次轨迹覆盖。
+            -->
+            <ol class="trace" id="trace-steps">
+              <li class="trace__step trace__step--pending" data-state="pending" data-motion="animated" data-step-id="catalog_check" data-seq="1">
+                <span class="trace__node" aria-hidden="true">
+                  <svg class="icon"><use href="icons/sprite.svg#icon-circle" /></svg>
+                </span>
+                <span class="trace__name" title="目录版本核对">目录版本核对</span>
+                <span class="trace__foot">
+                  <span class="trace__state trace__state--pending">未开始</span>
+                  <span class="trace__meta"><span class="trace__meta-text">未开始</span></span>
+                </span>
+              </li>
+              <li class="trace__step trace__step--pending" data-state="pending" data-motion="animated" data-step-id="entity_bind" data-seq="2">
+                <span class="trace__node" aria-hidden="true">
+                  <svg class="icon"><use href="icons/sprite.svg#icon-circle" /></svg>
+                </span>
+                <span class="trace__name" title="三方绑定">三方绑定</span>
+                <span class="trace__foot">
+                  <span class="trace__state trace__state--pending">未开始</span>
+                  <span class="trace__meta"><span class="trace__meta-text">未开始</span></span>
+                </span>
+              </li>
+              <li class="trace__step trace__step--pending" data-state="pending" data-motion="animated" data-step-id="waiver_recompute" data-seq="3">
+                <span class="trace__node" aria-hidden="true">
+                  <svg class="icon"><use href="icons/sprite.svg#icon-circle" /></svg>
+                </span>
+                <span class="trace__name" title="减免复算">减免复算</span>
+                <span class="trace__foot">
+                  <span class="trace__state trace__state--pending">未开始</span>
+                  <span class="trace__meta"><span class="trace__meta-text">未开始</span></span>
+                </span>
+              </li>
+              <li class="trace__step trace__step--pending" data-state="pending" data-motion="animated" data-step-id="diff_classify" data-seq="4">
+                <span class="trace__node" aria-hidden="true">
+                  <svg class="icon"><use href="icons/sprite.svg#icon-circle" /></svg>
+                </span>
+                <span class="trace__name" title="差异分类">差异分类</span>
+                <span class="trace__foot">
+                  <span class="trace__state trace__state--pending">未开始</span>
+                  <span class="trace__meta"><span class="trace__meta-text">未开始</span></span>
+                </span>
+              </li>
+              <li class="trace__step trace__step--pending" data-state="pending" data-motion="animated" data-step-id="human_confirm" data-seq="5">
+                <span class="trace__node" aria-hidden="true">
+                  <svg class="icon"><use href="icons/sprite.svg#icon-circle" /></svg>
+                </span>
+                <span class="trace__name" title="挂起确认">挂起确认</span>
+                <span class="trace__foot">
+                  <span class="trace__state trace__state--pending">未开始</span>
+                  <span class="trace__meta"><span class="trace__meta-text">未开始</span></span>
+                </span>
+              </li>
+              <li class="trace__step trace__step--pending" data-state="pending" data-motion="animated" data-step-id="idempotent_submit" data-seq="6">
+                <span class="trace__node" aria-hidden="true">
+                  <svg class="icon"><use href="icons/sprite.svg#icon-circle" /></svg>
+                </span>
+                <span class="trace__name" title="幂等提交">幂等提交</span>
+                <span class="trace__foot">
+                  <span class="trace__state trace__state--pending">未开始</span>
+                  <span class="trace__meta"><span class="trace__meta-text">未开始</span></span>
+                </span>
+              </li>
+              <li class="trace__step trace__step--pending" data-state="pending" data-motion="animated" data-step-id="receipt_verify" data-seq="7">
+                <span class="trace__node" aria-hidden="true">
+                  <svg class="icon"><use href="icons/sprite.svg#icon-circle" /></svg>
+                </span>
+                <span class="trace__name" title="回执核对">回执核对</span>
+                <span class="trace__foot">
+                  <span class="trace__state trace__state--pending">未开始</span>
+                  <span class="trace__meta"><span class="trace__meta-text">未开始</span></span>
+                </span>
+              </li>
+              <li class="trace__step trace__step--pending" data-state="pending" data-motion="animated" data-step-id="archive" data-seq="8">
+                <span class="trace__node" aria-hidden="true">
+                  <svg class="icon"><use href="icons/sprite.svg#icon-circle" /></svg>
+                </span>
+                <span class="trace__name" title="归档">归档</span>
+                <span class="trace__foot">
+                  <span class="trace__state trace__state--pending">未开始</span>
+                  <span class="trace__meta"><span class="trace__meta-text">未开始</span></span>
+                </span>
+              </li>
+            </ol>
+          </section>
+
+          <section class="card card--ledger" aria-labelledby="ledger-title">
+            <div class="card__head">
+              <div>
+                <h2 class="card__title" id="ledger-title">
+                  <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-table-properties" /></svg>
+                  互认减免核对表
+                </h2>
+                <p class="card__desc">
+                  逐条带原文行号、互认目录版本与依据条款号；列序与导出的核对表一致
+                </p>
+                <p class="card__note" id="ledger-scope">
+                  当前筛选：全部条目 · 还没有批次时先看左侧批次列表
+                </p>
+              </div>
+              <div class="card__tools">
+                <label class="field-select">
+                  <span class="field-select__label">结论</span>
+                  <select class="field" id="ledger-filter-verdict" aria-label="按结论筛选">
+                    <option value="">全部结论</option>
+                    <option value="consistent">一致</option>
+                    <option value="difference">有差异</option>
+                    <option value="undetermined">不可判定</option>
+                    <option value="refuse">命中第十九条</option>
+                  </select>
+                </label>
+                <label class="field-select">
+                  <span class="field-select__label">目录版本</span>
+                  <select class="field" id="ledger-filter-catalog" aria-label="按互认目录版本筛选">
+                    <option value="">全部版本</option>
+                  </select>
+                </label>
+                <label class="field-select">
+                  <span class="field-select__label">机构编码</span>
+                  <select class="field" id="ledger-filter-institution" aria-label="按机构编码筛选">
+                    <option value="">全部机构</option>
+                  </select>
+                </label>
+                <label class="field-select">
+                  <span class="field-select__label">每页</span>
+                  <select class="field" id="ledger-page-size" aria-label="每页条数">
+                    <option value="50">50 条</option>
+                    <option value="100">100 条</option>
+                    <option value="200">200 条</option>
+                  </select>
+                </label>
+                <button class="btn btn--secondary btn--sm" type="button" id="ledger-export">
+                  <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-download" /></svg>
+                  导出当前筛选
+                </button>
+              </div>
+            </div>
+
+            <!-- 加载态：首帧还没回来时摆骨架 -->
+            <div class="skeleton-group state-block" id="ledger-loading" data-state="loading" hidden aria-hidden="true">
+              <div class="skeleton skeleton--title"></div>
+              <div class="skeleton skeleton--row"></div>
+              <div class="skeleton skeleton--row"></div>
+              <div class="skeleton skeleton--row"></div>
+            </div>
+
+            <!--
+              空态：必须给下一步动作。
+              「暂无数据」等于让人自己猜该干什么——这里写清楚该怎么筛、
+              或者这批为什么还没有条目。
+            -->
+            <div class="empty-state state-block" id="ledger-empty" data-state="empty" hidden>
+              <svg class="icon empty-state__icon" aria-hidden="true"><use href="icons/sprite.svg#icon-table-properties" /></svg>
+              <p class="empty-state__title" id="ledger-empty-title">
+                当前筛选下没有条目
+              </p>
+              <p class="empty-state__desc" id="ledger-empty-desc">
+                把结论筛选改成「全部结论」，或换一个目录版本再看
+              </p>
+            </div>
+
+            <!-- 错态：三类错各有各的处置动作，整块由 app.js 重画 -->
+            <div class="error-state state-block" id="ledger-error" data-state="error" data-error-kind="unknown" hidden>
+              <svg class="icon error-state__icon" aria-hidden="true"><use href="icons/sprite.svg#icon-triangle-alert" /></svg>
+              <div class="error-state__body">
+                <p class="error-state__title">核对表读不到</p>
+                <p class="error-state__desc" id="ledger-error-desc">读接口没回数据，正在重试。</p>
+                <button class="btn btn--secondary btn--sm" type="button" id="ledger-retry">
+                  <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-refresh-cw" /></svg>
+                  重新取数
+                </button>
+              </div>
+            </div>
+
+            <!--
+              核对表本体：列序与内容全由后端给（与导出的核对表同源）。
+              表头吸顶靠 .ledger thead th 的 position: sticky。
+            -->
+            <div class="table-scroll" id="ledger-table-wrap" hidden>
+              <table class="ledger" id="ledger-table">
+                <thead id="ledger-head"></thead>
+                <tbody id="ledger-body"></tbody>
+              </table>
+            </div>
+
+            <div class="table-foot" id="ledger-foot" hidden>
+              <span class="table-foot__count" id="ledger-count"></span>
+              <span class="table-foot__hint">金额列右对齐等宽；导出 CSV 与本页列序一致</span>
+            </div>
+
+            <!-- 分页条：当前页 / 总页数 / 筛选后条数，三样都要看得见 -->
+            <div id="ledger-pager"></div>
+          </section>
+        </main>
+
+        <!--
+          右：条目详情抽屉（实时工作台④）。
+          点核对表的一行，右侧抽屉给出举证四件套：原文行号 / 互认目录版本 /
+          四项勾稽值 / 依据条款号与原文摘录；孤儿记录与不可判定条目指名缺哪个键。
+          空态先摆着（还没点开条目），Esc 或「关闭」按钮收起。
+        -->
+        <aside
+          class="drawer"
+          id="case-drawer"
+          aria-labelledby="drawer-title"
+          aria-hidden="true"
+          data-state="closed"
+        >
+          <div class="drawer__head">
+            <h2 class="drawer__title" id="drawer-title">
+              <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-file-text" /></svg>
+              条目详情
+            </h2>
+            <button
+              class="btn btn--ghost btn--sm"
+              type="button"
+              id="drawer-close"
+              aria-label="关闭条目详情"
+            >
+              <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-circle-x" /></svg>
+              关闭
+            </button>
+          </div>
+
+          <!-- 空态：还没点开条目（写明下一步动作，不写「暂无数据」） -->
+          <div class="drawer__empty" id="drawer-empty">
+            <svg class="icon empty-state__icon" aria-hidden="true">
+              <use href="icons/sprite.svg#icon-eye" /></svg>
+            <p class="empty-state__title">
+              在左边核对表里点一行，这里给出这条的举证
+            </p>
+            <p class="empty-state__desc">
+              原文行号 · 互认目录版本 · 四项勾稽值 · 依据条款号与原文
+            </p>
+          </div>
+
+          <!-- 内容区：内容由 drawer.js 按详情接口的返回渲染 -->
+          <div class="drawer__body" id="drawer-body"></div>
+        </aside>
+      </div>
+
+      <!-- 状态样板：把七态摆出来，后续功能任务在这里填内容 -->
+      <section class="gallery" aria-labelledby="gallery-title">
+        <h2 class="gallery__title" id="gallery-title">交互状态样板</h2>
+        <p class="gallery__desc">
+          按钮七态、输入框四态、空态、错态、加载态各一份。静态页无法悬停，
+          故用 <code>.is-hover</code> / <code>.is-active</code> / <code>.is-focus</code>
+          三个演示类复刻伪类态，规则与真伪类共用同一份声明。
+        </p>
+
+        <div class="gallery__grid">
+          <article class="card gallery__cell">
+            <h3 class="gallery__cell-title">按钮七态</h3>
+            <div class="gallery__row">
+              <button class="btn btn--primary" type="button">默认</button>
+              <button class="btn btn--primary is-hover" type="button">悬停</button>
+              <button class="btn btn--primary is-active" type="button">按下</button>
+              <button class="btn btn--primary is-focus" type="button">焦点可见</button>
+            </div>
+            <div class="gallery__row">
+              <button class="btn btn--primary" type="button" disabled aria-disabled="true">禁用</button>
+              <button class="btn btn--primary is-loading" type="button" aria-busy="true">
+                <svg class="icon icon--spin" aria-hidden="true"><use href="icons/sprite.svg#icon-loader-circle" /></svg>
+                提交中
+              </button>
+              <button class="btn btn--secondary" type="button">次按钮</button>
+              <button class="btn btn--ghost" type="button">文字按钮</button>
+            </div>
+            <p class="gallery__note">禁用态是业务态：下方必须写明禁用原因，不能只给一个灰按钮。</p>
+          </article>
+
+          <article class="card gallery__cell">
+            <h3 class="gallery__cell-title">输入框四态</h3>
+            <div class="gallery__row">
+              <input class="field" type="text" placeholder="默认" aria-label="默认输入框" />
+              <input class="field is-focus" type="text" value="焦点可见" aria-label="焦点可见输入框" />
+              <input class="field" type="text" value="已填写" disabled aria-label="禁用输入框" />
+            </div>
+            <div class="gallery__row">
+              <input class="field is-invalid" type="text" value="减免金额" aria-invalid="true" aria-label="错误输入框" />
+              <span class="field-error">减免金额必须是数字</span>
+            </div>
+          </article>
+
+          <article class="card gallery__cell">
+            <h3 class="gallery__cell-title">空态</h3>
+            <div class="empty-state">
+              <svg class="icon empty-state__icon" aria-hidden="true"><use href="icons/sprite.svg#icon-inbox" /></svg>
+              <p class="empty-state__title">把区域平台下发的互认减免明细 xlsx 投进 ./inbox/waiver/，服务会自动接手</p>
+              <p class="empty-state__desc">当前投递目录为空 · 最近一次批次：无</p>
+            </div>
+          </article>
+
+          <article class="card gallery__cell">
+            <h3 class="gallery__cell-title">错态</h3>
+            <div class="error-state">
+              <svg class="icon error-state__icon" aria-hidden="true"><use href="icons/sprite.svg#icon-triangle-alert" /></svg>
+              <div class="error-state__body">
+                <p class="error-state__title">明细缺少「减免金额」列，整批已挂起</p>
+                <p class="error-state__desc">区域平台本批导出缺列，未用其他批次的字段顶替，也未按 0 参与勾稽。</p>
+                <button class="btn btn--secondary btn--sm" type="button">
+                  <svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-refresh-cw" /></svg>
+                  重新取数
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card gallery__cell">
+            <h3 class="gallery__cell-title">加载态</h3>
+            <div class="skeleton-group">
+              <div class="skeleton skeleton--title"></div>
+              <div class="skeleton skeleton--row"></div>
+              <div class="skeleton skeleton--row"></div>
+              <div class="skeleton skeleton--row"></div>
+            </div>
+          </article>
+
+          <article class="card gallery__cell">
+            <h3 class="gallery__cell-title">轨迹条五态</h3>
+            <ol class="trace trace--mini">
+              <li class="trace__step" data-state="done">
+                <span class="trace__node"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-circle-check-big" /></svg></span>
+                <span class="trace__name">已完成</span>
+              </li>
+              <li class="trace__step" data-state="running">
+                <span class="trace__node"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-loader-circle" /></svg></span>
+                <span class="trace__name">进行中</span>
+              </li>
+              <li class="trace__step" data-state="skipped">
+                <span class="trace__node"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-circle-minus" /></svg></span>
+                <span class="trace__name">已跳过</span>
+              </li>
+              <li class="trace__step" data-state="failed">
+                <span class="trace__node"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-circle-x" /></svg></span>
+                <span class="trace__name">失败</span>
+              </li>
+              <li class="trace__step" data-state="timeout">
+                <span class="trace__node"><svg class="icon" aria-hidden="true"><use href="icons/sprite.svg#icon-timer" /></svg></span>
+                <span class="trace__name">超时</span>
+              </li>
+            </ol>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!--
+      toast 宿主（实时工作台⑥）：操作反馈。成功与提示自动收走，**失败不自动
+      消失**——失败一闪而过，操作的人还没看清「为什么失败」就被下一条顶走了。
+    -->
+    <div class="toast-host" id="toast-host" aria-live="polite" aria-atomic="false"></div>
+
+    <!--
+      破坏性操作的二次确认（实时工作台⑥）：撤回确认 / 重跑批次。
+      模态：Esc 与点遮罩都等于「不执行」。
+    -->
+    <div class="dialog-root" id="dialog-root" hidden></div>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

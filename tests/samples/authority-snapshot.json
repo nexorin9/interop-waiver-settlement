@@ -1,0 +1,6 @@
+{
+  "operator": "医保办对账岗·占位经办人",
+  "status": "active",
+  "authorities": ["waiver_review", "waiver_submit"],
+  "token_expires_at": null
+}

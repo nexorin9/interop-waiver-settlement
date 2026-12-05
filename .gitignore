@@ -1,0 +1,36 @@
+# 运行时与构建产物
+node_modules/
+dist/
+build/
+coverage/
+.next/
+target/
+.cache/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 运行时数据与日志
+data/
+logs/
+out/
+inbox/
+*.log
+*.tmp
+*.temp
+
+# 凭据与本机配置
+.env
+.env.*
+!.env.example
+
+# 压力集与合成批次（脚本生成，可重跑；不随仓库发布）
+tests/stress/*.xlsx
+tests/stress/*.json
+tests/stress/tmp-verify/
+
+# round 元数据（不应进入发布仓库）
+score.json
+
+# 注意：qrcode.jpg 是 README 关注区块引用的图，必须随仓库发布，此处不得排除。

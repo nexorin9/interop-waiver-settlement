@@ -1,0 +1,49 @@
+{
+  "version": "2026-11-29",
+  "note": "判定内核⑨ 的四数门槛单一真源。改这里必须同步改 ../../spec.md 的「金标准与判定门槛」一节——门槛不是「调到能过为止」的旋钮，是「判得对」这件事的验收线。脚本只从本文件读门槛，代码里不另写一份。",
+  "spec_reference": "spec.md → 金标准与判定门槛（round 根目录）",
+  "judgement_set": {
+    "cases": "tests/gold/cases.jsonl",
+    "exclude_conflict_cases": true,
+    "exclude_registered_label_inconsistencies": false,
+    "rationale": "两位标注人结论或依据不一致的样例（conflict）在科室复核前不计入通过判定集，口径复用 scripts/annotate-review.mjs 的独立推导结果。已登记的「样例数值与标注说明不自洽」样例**仍然计入**——不因为产品判了不同就把样例从统计里拿掉，否则门槛就成了可调的旋钮；这类样例只在错例清单里标成「已登记，待科室复核」，与「新分歧」区分开。"
+  },
+  "axis": {
+    "positive_class": ["有差异", "不可判定"],
+    "positive_class_label": "需人工处置——须对账岗 + 财务科结算岗双人逐条确认后才可提交",
+    "negative_class": ["一致", "命中第十九条"],
+    "negative_class_label": "可直接进入提交路径——命中第十九条为合法收费且证据已留痕，按 spec 不另需双人确认",
+    "rationale": "本产品最终只把批次分成两拨：一拨要人来看，一拨可以直接提交。医保办真正要回答的问题是「这一条我能不能不看就提交」，所以正类取「需人工处置」。四态完整的 4×4 混淆矩阵与逐类 one-vs-rest 指标同时落进报告，不藏。"
+  },
+  "metrics": {
+    "precision": {
+      "threshold": 0.9,
+      "direction": "gte",
+      "definition": "被本产品判为需人工处置的样例中，人工标注也判为需人工处置的比例（TP / (TP + FP)）。",
+      "rationale": "衡量「不浪费医保办的时间」：误报太多，医保办会绕过工具回到 Excel 透视表，这套系统就白做了。"
+    },
+    "recall": {
+      "threshold": 0.85,
+      "direction": "gte",
+      "definition": "人工标注判为需人工处置的样例中，被本产品抓到的比例（TP / (TP + FN)）。",
+      "rationale": "衡量「不漏掉要追的钱」：漏掉一条「有差异」就是本院多收的那部分钱没人追；漏掉一条「不可判定」就是一笔没人签过的减免被提交上去。"
+    },
+    "abstention_rate": {
+      "threshold": 0.15,
+      "direction": "gte",
+      "definition": "被本产品判为「不可判定」的样例占通过判定集的比例。",
+      "rationale": "下限而非上限：产品必须认出「这批判不了」的样例并挂起等人补；一路判到底，等于把判不了的当成没问题的提交上去。这条下限专门卡住「什么都判不可判定」和「什么都敢判」两种偷懒。"
+    },
+    "false_accept_on_undetermined": {
+      "threshold": 0,
+      "direction": "lte",
+      "definition": "人工标注「不可判定」却被本产品判成「一致」的样例条数。",
+      "rationale": "零容忍红线：把判不了的当成没问题的，是本产品唯一会直接把错减免提交上去的错误。它是 precision 失败集合里最坏的一个子集，单独设零门槛，不允许被平均掉。"
+    }
+  },
+  "diagnostics": {
+    "note": "以下诊断指标只报告、不作门槛：它们要么方向上与业务无关，要么本轮由四数间接覆盖。写进来是为了让错例清单能区分「已登记」与「新分歧」。",
+    "false_clear_on_difference": "人工标注「有差异」却被本产品判成「一致」的样例条数——漏掉的钱，是 recall 的失败子集，单独点名。",
+    "new_disagreement_count": "错例清单里既未登记、也非已知样例不自洽的条数——出现即视为回归，须回规则层定位。"
+  }
+}

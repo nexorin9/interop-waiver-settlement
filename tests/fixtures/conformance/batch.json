@@ -1,0 +1,57 @@
+{
+  "_comment": "三形态 conformance 的**唯一事实集**（人工书写，不是任何生成器的产物）。同一批减免事实被渲染成三种物理形态：区域平台 xlsx 文件投递、院内 HIS 只读视图行、区域平台互认目录快照；三条路各走各的适配器解析后，归一到 WaiverRecord 逐字段比对。标识一律为脱敏占位，不写可被误认为真实的批次号或住院号。",
+  "batch_no": "示例批次己",
+  "institution_code": "H-EXEMPLAR-01",
+  "catalog_version": "CAT-EX-B",
+  "effective_date": "2026-01-01",
+  "records": [
+    {
+      "patient_ref": "脱敏居民-201",
+      "project_code": "PRJ-EX-001",
+      "project_name": "示例胸部CT平扫",
+      "original_amount": "120.00",
+      "waiver_amount": "120.00",
+      "payable_amount": "0.00",
+      "charge_class": "检查",
+      "service_date": "2026-01-05",
+      "in_catalog": true,
+      "waiver_ratio": 1.0
+    },
+    {
+      "patient_ref": "脱敏居民-202",
+      "project_code": "PRJ-EX-002",
+      "project_name": "示例血常规五分类",
+      "original_amount": "35.00",
+      "waiver_amount": "0.00",
+      "payable_amount": "35.00",
+      "charge_class": "化验",
+      "service_date": "2026-01-05",
+      "in_catalog": true,
+      "waiver_ratio": 0.0
+    },
+    {
+      "patient_ref": "脱敏居民-203",
+      "project_code": "PRJ-EX-001",
+      "project_name": "示例胸部CT平扫",
+      "original_amount": "120.00",
+      "waiver_amount": "60.00",
+      "payable_amount": "60.00",
+      "charge_class": "检查",
+      "service_date": "2026-01-06",
+      "in_catalog": true,
+      "waiver_ratio": 0.5
+    },
+    {
+      "patient_ref": "脱敏居民-204",
+      "project_code": "PRJ-EX-003",
+      "project_name": "示例腹部超声常规",
+      "original_amount": "180.00",
+      "waiver_amount": "180.00",
+      "payable_amount": "0.00",
+      "charge_class": "检查",
+      "service_date": "2026-01-06",
+      "in_catalog": true,
+      "waiver_ratio": 1.0
+    }
+  ]
+}

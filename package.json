@@ -1,0 +1,53 @@
+{
+  "name": "interop-waiver-settlement",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "检查检验互认减免结算系统 — 区域平台互认减免明细的核对、依据回指与幂等结算",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node src/server/serve.ts",
+    "verify": "node src/cli.ts verify --input tests/samples/waiver_batch_sample.xlsx --out out/verdicts.csv",
+    "make:samples": "node scripts/make-sample-xlsx.mjs",
+    "gen:batch": "node scripts/gen-batch.mjs",
+    "icons:bundle": "node scripts/bundle-icons.mjs",
+    "preview:capture": "node scripts/capture-preview.mjs",
+    "shots:capture": "node scripts/capture_screenshots.mjs",
+    "review:annotate": "node scripts/annotate-review.mjs",
+    "gold:entity": "node scripts/gold-module-entity.mjs",
+    "gold:catalog": "node scripts/gold-module-catalog.mjs",
+    "gold:payable": "node scripts/gold-module-payable.mjs",
+    "gold:refuse": "node scripts/gold-module-refuse.mjs",
+    "gold:reconcile": "node scripts/gold-module-reconcile.mjs",
+    "gold:amounts": "node scripts/gold-module-amounts.mjs",
+    "gold:required": "node scripts/gold-module-required.mjs",
+    "gold:matrix": "node scripts/gold-matrix.mjs",
+    "basis:verify": "node scripts/basis-hashes.mjs",
+    "bench:manual": "node scripts/benchmark-manual.ts",
+    "bench:baseline": "node scripts/benchmark-baseline.ts",
+    "bench": "node scripts/benchmark-manual.ts && node scripts/benchmark-baseline.ts",
+    "conformance:check": "node scripts/conformance-check.mjs",
+    "probe:read-model": "node scripts/probe-read-model.mjs",
+    "probe:platform-catalog": "node scripts/probe-regional-catalog.mts",
+    "probe:platform-submit": "node scripts/probe-regional-submit.mts",
+    "probe:his-writeback": "node scripts/probe-his-writeback.mts",
+    "test": "node --test",
+    "e2e:main-path": "node --test tests/web/main-path.e2e.test.ts",
+    "test:ui-audit": "node --test tests/web/ui-audit.test.ts",
+    "test:web-regression": "node --test tests/web/*.test.ts tests/web/*.test.mjs tests/rules/*.test.ts tests/workflow/*.test.ts tests/adapters/*.test.ts tests/outbound/*.test.ts tests/store/*.test.ts tests/cli/*.test.ts tests/export/*.test.ts tests/observability/*.test.ts",
+    "test:contract": "node --test tests/contract/*.test.ts",
+    "test:cli": "node --test tests/cli/*.test.ts",
+    "test:observability": "node --test tests/observability/*.test.ts",
+    "test:store": "node --test tests/store/*.test.ts",
+    "test:state": "node --test tests/workflow/state.test.ts",
+    "his:probe": "node src/cli.ts workflow --root . --his true"
+  },
+  "devDependencies": {
+    "lucide-static": "^1.83.0"
+  },
+  "optionalDependencies": {
+    "oracledb": "^26.0.0"
+  }
+}

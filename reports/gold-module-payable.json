@@ -1,0 +1,2403 @@
+{
+  "module": "payable",
+  "rule": "R1/R2",
+  "rule_name": "第二十八条应收口径复算（含子口径 R2b：申报减免额与实收自洽）",
+  "rule_basis": [
+    "国卫医发〔2022〕6号 第十八条",
+    "国卫医发〔2022〕6号 第二十八条"
+  ],
+  "source": "tests/gold/cases.jsonl",
+  "catalog_dir": "tests/gold/catalog",
+  "catalog_versions": [
+    "2025-Q4",
+    "2026-Q1"
+  ],
+  "totals": {
+    "cases": 66,
+    "judgement_set": 62,
+    "conflict_pending_review": 4
+  },
+  "ownership_note": "「前置未过」= 本条由别的判定模块先挂起（第十九条 / 实体绑定与映射 / 目录符合性 / 必填 / 勾稽），本模块不参与，不是本模块的功过；14 类汇总缺类目不在此列——聚合是本模块自己的输入形状，缺类目时本模块直接判「不可判定」并指名缺哪一类。",
+  "counts": {
+    "hit": 23,
+    "difference": 5,
+    "undetermined": 1,
+    "skipped": 33
+  },
+  "counts_all_cases": {
+    "hit": 24,
+    "difference": 5,
+    "undetermined": 1,
+    "skipped": 36
+  },
+  "verdict_tally": {
+    "一致": 23,
+    "有差异": 5,
+    "不可判定": 34,
+    "命中第十九条": 0
+  },
+  "rule_distribution": {
+    "R2b": 3,
+    "R1": 1,
+    "R2": 1
+  },
+  "status_distribution": {
+    "matched": 23,
+    "mismatch": 5,
+    "skipped": 33,
+    "undetermined": 1
+  },
+  "cases": [
+    {
+      "case_id": "GOLD-0001",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 20.00（原价 220.00 × (1 − 1) + 诊查费 20.00），本院实收 20.00，申报减免 200.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 2000,
+      "actual_payable_cents": 2000,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0002",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 220.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 220.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0003",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 15.00（原价 180.00 × (1 − 1) + 诊查费 15.00），本院实收 15.00，申报减免 165.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 1500,
+      "actual_payable_cents": 1500,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0004",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 200.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 200.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0005",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 30.00（原价 600.00 × (1 − 1) + 诊查费 30.00），本院实收 30.00，申报减免 570.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 3000,
+      "actual_payable_cents": 3000,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0006",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 550.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 550.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0007",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 30.00（原价 600.00 × (1 − 1) + 诊查费 30.00），本院实收 30.00，申报减免 570.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 3000,
+      "actual_payable_cents": 3000,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0008",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 120.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 120.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0009",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 10.00（原价 120.00 × (1 − 1) + 诊查费 10.00），本院实收 10.00，申报减免 110.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 1000,
+      "actual_payable_cents": 1000,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0010",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 150.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 150.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0011",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 25.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 25.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0012",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 30.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 30.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0013",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 25.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 25.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0014",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 80.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 80.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0015",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 65.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 65.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0016",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 80.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 80.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0017",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 40.00（原价 80.00 × (1 − 0.5) + 诊查费 0.00），本院实收 40.00，申报减免 40.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 4000,
+      "actual_payable_cents": 4000,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0018",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 60.00（原价 120.00 × (1 − 0.5) + 诊查费 0.00），本院实收 60.00，申报减免 60.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 6000,
+      "actual_payable_cents": 6000,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0019",
+      "category": "consistent_clean",
+      "status": "mismatch",
+      "verdict": "difference",
+      "rule": "R2b",
+      "reasons": [
+        "本院申报减免额与实收不符：原价 220.00 − 实收 20.01 = 199.99，本院申报减免 219.99，差 20.00 元"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 2001,
+      "actual_payable_cents": 2001,
+      "diff_cents": 2000,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": true
+    },
+    {
+      "case_id": "GOLD-0020",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 25.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 25.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0021",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 220.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 220.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0022",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 30.00（原价 600.00 × (1 − 1) + 诊查费 30.00），本院实收 30.00，申报减免 570.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 3000,
+      "actual_payable_cents": 3000,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0023",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 120.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 120.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0024",
+      "category": "consistent_clean",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 0.00（原价 80.00 × (1 − 1) + 诊查费 0.00），本院实收 0.00，申报减免 80.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 0,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0025",
+      "category": "refuse_hit",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0026",
+      "category": "refuse_hit",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0027",
+      "category": "refuse_hit",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0028",
+      "category": "refuse_hit",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0029",
+      "category": "refuse_hit",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0030",
+      "category": "refuse_hit",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0031",
+      "category": "catalog_out_of_scope",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "项目不在互认目录内"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R4 目录模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0032",
+      "category": "catalog_out_of_scope",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "项目不在互认目录内"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R4 目录模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0033",
+      "category": "no_hr_flag",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "未标注互认标志（HR）"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R4 目录模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0034",
+      "category": "no_hr_flag",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "未标注互认标志（HR）"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R4 目录模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0035",
+      "category": "scope_not_covered",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "互认范围未覆盖本机构"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R4 目录模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0036",
+      "category": "scope_not_covered",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "互认范围未覆盖本机构"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R4 目录模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0037",
+      "category": "refuse_unmarked",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0038",
+      "category": "refuse_unmarked",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0039",
+      "category": "refuse_unmarked",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0040",
+      "category": "refuse_unmarked",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0041",
+      "category": "refuse_unmarked",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0042",
+      "category": "refuse_unmarked",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0043",
+      "category": "refuse_invalid_code",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0044",
+      "category": "refuse_invalid_code",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0045",
+      "category": "refuse_invalid_code",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0046",
+      "category": "refuse_evidence_mismatch",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0047",
+      "category": "refuse_evidence_mismatch",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0048",
+      "category": "refuse_evidence_incomplete",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0049",
+      "category": "reconcile_unbalanced",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "结算分项两式不平"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R5 勾稽模块",
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号",
+        "医保结算清单字段规范 §1"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0050",
+      "category": "reconcile_unbalanced",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "结算分项两式不平"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R5 勾稽模块",
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号",
+        "医保结算清单字段规范 §1"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0051",
+      "category": "reconcile_unbalanced",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "结算分项两式不平"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R5 勾稽模块",
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0052",
+      "category": "reconcile_unbalanced",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "结算分项两式不平"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R5 勾稽模块",
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0053",
+      "category": "entity_key_missing",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "实体键缺失：institution_code"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R8 实体绑定模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0054",
+      "category": "entity_key_missing",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "实体键缺失：project_code"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R8 实体绑定模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0055",
+      "category": "entity_key_missing",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "实体键缺失：catalog_version"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R8 实体绑定模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0056",
+      "category": "mapping_missing",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "「目录码 → 医保编码」映射未维护"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R8 实体绑定模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0057",
+      "category": "required_missing",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "必填金额缺失：original_amount"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R7 必填模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "医保结算清单字段规范 §3"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0058",
+      "category": "required_missing",
+      "status": "undetermined",
+      "verdict": "undetermined",
+      "rule": null,
+      "reasons": [
+        "14 类费用里未报：检查（缺失不等于 0，不参与应收口径复算）"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": null,
+      "actual_payable_cents": 0,
+      "diff_cents": null,
+      "skipped_owner": null,
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "医保结算清单字段规范 §3",
+        "医保结算清单字段规范 §1"
+      ],
+      "basis_agrees_with_gold": false
+    },
+    {
+      "case_id": "GOLD-0059",
+      "category": "payable_counter_example",
+      "status": "mismatch",
+      "verdict": "difference",
+      "rule": "R1",
+      "reasons": [
+        "互认后仍收取检查检验费：检查类 220.00 + 化验类 0.00 = 220.00（符合互认条件的项目不得再次收取相关费用）"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第十八条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 22000,
+      "diff_cents": null,
+      "skipped_owner": null,
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十八条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": true
+    },
+    {
+      "case_id": "GOLD-0060",
+      "category": "payable_counter_example",
+      "status": "mismatch",
+      "verdict": "difference",
+      "rule": "R2",
+      "reasons": [
+        "应收口径不符：原价 80.00 按目录减免比例 0.5 应由个人负担 40.00 + 诊查费 0.00 = 40.00，本院实收 0.00，差 40.00 元"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第十八条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 4000,
+      "actual_payable_cents": 0,
+      "diff_cents": 4000,
+      "skipped_owner": null,
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十八条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": true
+    },
+    {
+      "case_id": "GOLD-0061",
+      "category": "payable_counter_example",
+      "status": "mismatch",
+      "verdict": "difference",
+      "rule": "R2b",
+      "reasons": [
+        "本院申报减免额与实收不符：原价 220.00 − 实收 20.00 = 200.00，本院申报减免 220.00，差 20.00 元"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 2000,
+      "actual_payable_cents": 2000,
+      "diff_cents": 2000,
+      "skipped_owner": null,
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": true
+    },
+    {
+      "case_id": "GOLD-0062",
+      "category": "payable_counter_example",
+      "status": "mismatch",
+      "verdict": "difference",
+      "rule": "R2b",
+      "reasons": [
+        "本院申报减免额与实收不符：原价 220.00 − 实收 20.02 = 199.98，本院申报减免 219.98，差 20.00 元"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 2002,
+      "actual_payable_cents": 2002,
+      "diff_cents": 2000,
+      "skipped_owner": null,
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": true
+    },
+    {
+      "case_id": "GOLD-0063",
+      "category": "conflict_pending_review",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "项目不在互认目录内"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R4 目录模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0064",
+      "category": "conflict_pending_review",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0065",
+      "category": "conflict_pending_review",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "结算分项两式不平"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R5 勾稽模块",
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0066",
+      "category": "conflict_pending_review",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 20.00（原价 220.00 × (1 − 1) + 诊查费 20.00），本院实收 20.00，申报减免 200.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 2000,
+      "actual_payable_cents": 2000,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": true
+    }
+  ],
+  "difference_cases": [
+    {
+      "case_id": "GOLD-0019",
+      "category": "consistent_clean",
+      "status": "mismatch",
+      "verdict": "difference",
+      "rule": "R2b",
+      "reasons": [
+        "本院申报减免额与实收不符：原价 220.00 − 实收 20.01 = 199.99，本院申报减免 219.99，差 20.00 元"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 2001,
+      "actual_payable_cents": 2001,
+      "diff_cents": 2000,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": true
+    },
+    {
+      "case_id": "GOLD-0059",
+      "category": "payable_counter_example",
+      "status": "mismatch",
+      "verdict": "difference",
+      "rule": "R1",
+      "reasons": [
+        "互认后仍收取检查检验费：检查类 220.00 + 化验类 0.00 = 220.00（符合互认条件的项目不得再次收取相关费用）"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第十八条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 0,
+      "actual_payable_cents": 22000,
+      "diff_cents": null,
+      "skipped_owner": null,
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十八条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": true
+    },
+    {
+      "case_id": "GOLD-0060",
+      "category": "payable_counter_example",
+      "status": "mismatch",
+      "verdict": "difference",
+      "rule": "R2",
+      "reasons": [
+        "应收口径不符：原价 80.00 按目录减免比例 0.5 应由个人负担 40.00 + 诊查费 0.00 = 40.00，本院实收 0.00，差 40.00 元"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第十八条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 4000,
+      "actual_payable_cents": 0,
+      "diff_cents": 4000,
+      "skipped_owner": null,
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十八条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": true
+    },
+    {
+      "case_id": "GOLD-0061",
+      "category": "payable_counter_example",
+      "status": "mismatch",
+      "verdict": "difference",
+      "rule": "R2b",
+      "reasons": [
+        "本院申报减免额与实收不符：原价 220.00 − 实收 20.00 = 200.00，本院申报减免 220.00，差 20.00 元"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 2000,
+      "actual_payable_cents": 2000,
+      "diff_cents": 2000,
+      "skipped_owner": null,
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": true
+    },
+    {
+      "case_id": "GOLD-0062",
+      "category": "payable_counter_example",
+      "status": "mismatch",
+      "verdict": "difference",
+      "rule": "R2b",
+      "reasons": [
+        "本院申报减免额与实收不符：原价 220.00 − 实收 20.02 = 199.98，本院申报减免 219.98，差 20.00 元"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 2002,
+      "actual_payable_cents": 2002,
+      "diff_cents": 2000,
+      "skipped_owner": null,
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": true
+    }
+  ],
+  "undetermined_cases": [
+    {
+      "case_id": "GOLD-0058",
+      "category": "required_missing",
+      "status": "undetermined",
+      "verdict": "undetermined",
+      "rule": null,
+      "reasons": [
+        "14 类费用里未报：检查（缺失不等于 0，不参与应收口径复算）"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": null,
+      "actual_payable_cents": 0,
+      "diff_cents": null,
+      "skipped_owner": null,
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "医保结算清单字段规范 §3",
+        "医保结算清单字段规范 §1"
+      ],
+      "basis_agrees_with_gold": false
+    }
+  ],
+  "skipped_cases": [
+    {
+      "case_id": "GOLD-0025",
+      "category": "refuse_hit",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0026",
+      "category": "refuse_hit",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0027",
+      "category": "refuse_hit",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0028",
+      "category": "refuse_hit",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0029",
+      "category": "refuse_hit",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0030",
+      "category": "refuse_hit",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0031",
+      "category": "catalog_out_of_scope",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "项目不在互认目录内"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R4 目录模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0032",
+      "category": "catalog_out_of_scope",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "项目不在互认目录内"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R4 目录模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0033",
+      "category": "no_hr_flag",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "未标注互认标志（HR）"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R4 目录模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0034",
+      "category": "no_hr_flag",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "未标注互认标志（HR）"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R4 目录模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0035",
+      "category": "scope_not_covered",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "互认范围未覆盖本机构"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R4 目录模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0036",
+      "category": "scope_not_covered",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "互认范围未覆盖本机构"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R4 目录模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0037",
+      "category": "refuse_unmarked",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0038",
+      "category": "refuse_unmarked",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0039",
+      "category": "refuse_unmarked",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0040",
+      "category": "refuse_unmarked",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0041",
+      "category": "refuse_unmarked",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0042",
+      "category": "refuse_unmarked",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0043",
+      "category": "refuse_invalid_code",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0044",
+      "category": "refuse_invalid_code",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0045",
+      "category": "refuse_invalid_code",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0046",
+      "category": "refuse_evidence_mismatch",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0047",
+      "category": "refuse_evidence_mismatch",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0048",
+      "category": "refuse_evidence_incomplete",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0049",
+      "category": "reconcile_unbalanced",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "结算分项两式不平"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R5 勾稽模块",
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号",
+        "医保结算清单字段规范 §1"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0050",
+      "category": "reconcile_unbalanced",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "结算分项两式不平"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R5 勾稽模块",
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号",
+        "医保结算清单字段规范 §1"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0051",
+      "category": "reconcile_unbalanced",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "结算分项两式不平"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R5 勾稽模块",
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0052",
+      "category": "reconcile_unbalanced",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "结算分项两式不平"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R5 勾稽模块",
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0053",
+      "category": "entity_key_missing",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "实体键缺失：institution_code"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R8 实体绑定模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0054",
+      "category": "entity_key_missing",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "实体键缺失：project_code"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R8 实体绑定模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0055",
+      "category": "entity_key_missing",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "实体键缺失：catalog_version"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R8 实体绑定模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0056",
+      "category": "mapping_missing",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "「目录码 → 医保编码」映射未维护"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R8 实体绑定模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0057",
+      "category": "required_missing",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "必填金额缺失：original_amount"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R7 必填模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "医保结算清单字段规范 §3"
+      ],
+      "basis_agrees_with_gold": null
+    }
+  ],
+  "conflict_cases": [
+    {
+      "case_id": "GOLD-0063",
+      "category": "conflict_pending_review",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "项目不在互认目录内"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R4 目录模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0064",
+      "category": "conflict_pending_review",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "第十九条情形码存在"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R3 第十九条模块",
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0065",
+      "category": "conflict_pending_review",
+      "status": "skipped",
+      "verdict": null,
+      "rule": null,
+      "reasons": [
+        "结算分项两式不平"
+      ],
+      "basis_clauses": [],
+      "expected_payable_cents": null,
+      "actual_payable_cents": null,
+      "diff_cents": null,
+      "skipped_owner": "R5 勾稽模块",
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0066",
+      "category": "conflict_pending_review",
+      "status": "matched",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "应收口径相符：应收 20.00（原价 220.00 × (1 − 1) + 诊查费 20.00），本院实收 20.00，申报减免 200.00"
+      ],
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "expected_payable_cents": 2000,
+      "actual_payable_cents": 2000,
+      "diff_cents": 0,
+      "skipped_owner": null,
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": true
+    }
+  ],
+  "label_disagreements": [
+    {
+      "case_id": "GOLD-0019",
+      "category": "consistent_clean",
+      "module_verdict": "difference",
+      "module_rule": "R2b",
+      "gold_expected_verdict": "一致",
+      "reasons": [
+        "本院申报减免额与实收不符：原价 220.00 − 实收 20.01 = 199.99，本院申报减免 219.99，差 20.00 元"
+      ],
+      "note": "夹具内 GOLD-0019 与 GOLD-0061 形状相同（申报减免额与「原价 − 实收」均差 20.00 元）却分别标注「一致」与「有差异」，单条规则无法同时满足；本模块按 GOLD-0061 / GOLD-0062 的读法判，差异点留科室复核"
+    }
+  ],
+  "checks": {
+    "counts_sum_to_judgement_set": true,
+    "every_undetermined_names_reason": true,
+    "every_difference_names_basis": true,
+    "basis_agrees_with_gold": true,
+    "label_agreement": 28,
+    "label_disagreement_count": 1
+  }
+}

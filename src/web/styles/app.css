@@ -1,0 +1,2159 @@
+/* =============================================================================
+ * 检查检验互认减免结算系统 · 业务样式（骨架期）
+ * ---------------------------------------------------------------------------
+ * 令牌真源：../../design-system/default/tokens.css
+ * 本文件**不定义任何令牌**，只消费令牌。除 0 / 1px / 100% 外不出现裸值：
+ * 颜色、字号、间距、圆角、阴影、动效时长一律 var(--*)。
+ *
+ * 一屏一个主角：主屏主角是「步骤轨迹条」，批次列表（左侧 240px）降为
+ * 次级信息，核对表密度最高但视觉权重次之。全屏只有一个主按钮。
+ *
+ * 七态齐备：默认 / 悬停 / 按下 / 焦点可见 / 禁用 / 加载 / 空与错。
+ * 静态页无法悬停，故每个交互态都配一个演示类（.is-hover / .is-active /
+ * .is-focus / .is-loading），与真伪类共用同一份声明，不另写一套样式。
+ * ============================================================================= */
+
+/* -----------------------------------------------------------------------------
+ * 一、基础
+ * -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+
+ol,
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-sm);
+  padding: 0 var(--space-1);
+}
+
+/* 图标：随字号缩放（1em），颜色继承 currentColor */
+.icon {
+  width: 1em;
+  height: 1em;
+  flex: 0 0 auto;
+  stroke-width: 2;
+}
+
+/* 数字列：等宽数字 + 右对齐 */
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* -----------------------------------------------------------------------------
+ * 二、页面骨架
+ * -------------------------------------------------------------------------- */
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-8);
+  background: var(--color-bg-card);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-header__title {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.app-header__desc {
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--text-base);
+}
+
+.app-header__tag {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.app-header__note {
+  color: var(--color-text-placeholder);
+  font-size: var(--text-xs);
+}
+
+.app-header__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+}
+
+/* 禁用原因行：禁用是业务态，原因写在按钮下方，不藏进 tooltip */
+.reason-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  text-align: right;
+}
+
+.reason-line .icon {
+  color: var(--color-warning);
+}
+
+.app-body {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--drawer-width);
+  gap: var(--space-5);
+  align-items: start;
+  padding: var(--space-5) var(--space-8) var(--space-8);
+}
+
+/* -----------------------------------------------------------------------------
+ * 三、左侧批次列表（次级信息）
+ * -------------------------------------------------------------------------- */
+
+.sidebar {
+  position: sticky;
+  top: var(--space-5);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.sidebar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.sidebar__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.batch-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.batch-item {
+  position: relative;
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--dur-2) var(--ease-move);
+}
+
+.batch-item:hover {
+  background: var(--color-bg-hover);
+}
+
+.batch-item.is-active,
+.batch-item.is-selected {
+  background: var(--color-bg-selected);
+}
+
+/* 选中行的左侧主色指示条 */
+.batch-item__bar {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--ring-width);
+  background: var(--color-primary);
+}
+
+.batch-item__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.batch-item__no {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.batch-item__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.batch-item__time {
+  color: var(--color-text-placeholder);
+  font-size: var(--text-2xs);
+}
+
+/*
+ * 院内台账回写提示（只在需要人管时出现）。
+ *
+ * 平台已受理、院内台账还没写进去（`pending_writeback`）或院内拒收
+ * （`rejected`）——这两种不摆出来就是一次静默失败：钱已经减到居民头上，
+ * 院内台账却没这笔，月底对账时才炸。
+ */
+.batch-item__note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-2xs);
+}
+
+.batch-item__note[data-tone='warning'] {
+  color: var(--color-warning);
+}
+
+.batch-item__note[data-tone='danger'] {
+  color: var(--color-danger);
+}
+
+/* 条目数未归拢时不能显示成 0——「没归拢出分布」与「一条都没有」是两回事 */
+.batch-item__count {
+  color: var(--color-text-placeholder);
+  font-size: var(--text-2xs);
+}
+
+/*
+ * 实时通道状态（实时工作台①）。
+ * 断线时这里写明「在重连、第几次」，免得操作的人以为页面坏了。
+ */
+.stream-state {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+  font-size: var(--text-2xs);
+}
+
+.stream-state .icon {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+
+.stream-state[data-state="live"] {
+  color: var(--color-success);
+  background: var(--color-success-subtle);
+}
+
+.stream-state[data-state="reconnecting"] {
+  color: var(--color-warning);
+  background: var(--color-warning-subtle);
+}
+
+.stream-state[data-state="reconnecting"] .icon,
+.stream-state[data-state="connecting"] .icon {
+  animation: spin var(--dur-spin) linear infinite;
+}
+
+/* -----------------------------------------------------------------------------
+ * 四、卡片
+ * -------------------------------------------------------------------------- */
+
+.workspace {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+}
+
+.card__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-tight);
+}
+
+.card__desc {
+  margin-top: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+/* 卡片头里的补充说明行（轨迹条用它写「这批走到哪了」） */
+.card__note {
+  margin-top: var(--space-1);
+  color: var(--color-text-placeholder);
+  font-size: var(--text-2xs);
+}
+
+.card__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.card__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* 主屏主角：轨迹条卡片给足留白与尺寸，压过批次列表与核对表 */
+.card--trace {
+  padding-bottom: var(--space-6);
+}
+
+.card--trace .trace {
+  padding: 0 var(--space-6);
+}
+
+/* -----------------------------------------------------------------------------
+ * 五、步骤轨迹条（主屏主角）
+ * ------------------------------------------------------------------------- */
+
+.trace {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.trace__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  /* 进度推进 240ms：状态一变，卡片底色与边框渐变到新状态。
+     动效只落在这一处——轨迹条是主屏主角，其余元素保持静态。 */
+  transition:
+    background-color var(--dur-3) var(--ease-move),
+    border-color var(--dur-3) var(--ease-move);
+}
+
+.trace__node {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+/* 步骤名单独占一行：八步并排时一格只有八十多像素，名字与状态徽标挤在
+   一行会被挤成竖排单字，完全读不出来。 */
+.trace__name {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 状态徽标与耗时同一行 */
+.trace__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+/* 状态文字：颜色之外的第二重编码（跳过与失败因此一眼能分开） */
+.trace__state {
+  flex: none;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-2xs);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.trace__state--done {
+  background: var(--step-done-surface);
+  color: var(--step-done);
+}
+
+.trace__state--running {
+  background: var(--step-running-surface);
+  color: var(--step-running);
+}
+
+.trace__state--skipped {
+  background: var(--step-skipped-surface);
+  color: var(--step-skipped);
+}
+
+.trace__state--failed {
+  background: var(--step-failed-surface);
+  color: var(--step-failed);
+}
+
+.trace__state--timeout {
+  background: var(--step-timeout-surface);
+  color: var(--step-timeout);
+}
+
+.trace__state--pending {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-placeholder);
+}
+
+.trace__state--unknown {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+.trace__meta {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  color: var(--color-text-placeholder);
+  font-size: var(--text-2xs);
+}
+
+/* 错误码：等宽字体，便于与日志、审计里的码逐字比对 */
+.trace__code {
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-danger-subtle);
+  color: var(--color-danger);
+  font-size: var(--text-2xs);
+}
+
+/* 原因行：跳过步写「为什么跳过」，失败步写「出了什么事」。
+   顶到底部：同一行里各卡片高度一致（有原因的卡片高出一截），
+   原因贴着卡片下沿，几张卡片看上去才对得齐。 */
+.trace__reason {
+  margin-top: auto;
+  color: var(--color-text-secondary);
+  font-size: var(--text-2xs);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+}
+
+/* -----------------------------------------------------------------------------
+ * 动效降级（JS 层的一道保险，与 tokens.css 的 prefers-reduced-motion 叠加）
+ *
+ * 前端读到用户开了「减少动效」时，每一步都挂 `data-motion="static"`：
+ * 进度推进不过渡、进行中的图标不转。CSS 的媒体查询已经能把
+ * `--dur-3` 归零，这里再挡一层——万一某台机器的媒体查询没生效，
+ * 界面也不会动。
+ * ------------------------------------------------------------------------- */
+
+.trace__step[data-motion="static"] {
+  transition-duration: 0ms;
+}
+
+.trace__step[data-motion="static"] .icon {
+  animation: none;
+}
+
+/* 五态：done / running / skipped / failed / timeout，另加 pending 未开始 */
+.trace__step[data-state="done"] {
+  border-color: var(--step-done);
+  background: var(--step-done-surface);
+}
+
+.trace__step[data-state="done"] .trace__node {
+  background: var(--step-done);
+  color: var(--color-on-success);
+}
+
+.trace__step[data-state="running"] {
+  border-color: var(--step-running);
+  background: var(--step-running-surface);
+}
+
+.trace__step[data-state="running"] .trace__node {
+  background: var(--step-running);
+  color: var(--color-on-primary);
+}
+
+/* 跳过：中性 + 虚线边，与失败一眼可分 */
+.trace__step[data-state="skipped"] {
+  border-style: dashed;
+  border-color: var(--step-skipped);
+  background: var(--step-skipped-surface);
+}
+
+.trace__step[data-state="skipped"] .trace__node {
+  background: var(--step-skipped-surface);
+  color: var(--step-skipped);
+}
+
+.trace__step[data-state="failed"] {
+  border-color: var(--step-failed);
+  background: var(--step-failed-surface);
+}
+
+.trace__step[data-state="failed"] .trace__node {
+  background: var(--step-failed);
+  color: var(--color-on-danger);
+}
+
+.trace__step[data-state="timeout"] {
+  border-color: var(--step-timeout);
+  background: var(--step-timeout-surface);
+}
+
+.trace__step[data-state="timeout"] .trace__node {
+  background: var(--step-timeout);
+  color: var(--color-on-warning);
+}
+
+.trace__step[data-state="pending"] {
+  border-style: dashed;
+  border-color: var(--color-border);
+  background: var(--color-bg-card);
+}
+
+.trace__step[data-state="pending"] .trace__node {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-placeholder);
+}
+
+/* 状态不在固定词表内：中性 + 点线边。界面不猜，也不拿它冒充失败。 */
+.trace__step[data-state="unknown"] {
+  border-style: dotted;
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-card);
+}
+
+.trace__step[data-state="unknown"] .trace__node {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+/* 加载指示：只让图标转，不另加装饰动画 */
+.icon--spin,
+.trace__step[data-state="running"] .icon {
+  animation: spin var(--dur-spin) linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.trace--mini {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* -----------------------------------------------------------------------------
+ * 六、核对表位
+ * -------------------------------------------------------------------------- */
+
+.card--ledger {
+  overflow: hidden;
+}
+
+.table-scroll {
+  max-height: var(--table-viewport-height);
+  overflow: auto;
+  border-top: 1px solid var(--color-border);
+}
+
+.ledger {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-table);
+}
+
+.ledger thead th {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  height: var(--header-height);
+  padding: 0 var(--space-2);
+  background: var(--color-bg-subtle);
+  border-bottom: 1px solid var(--color-border-strong);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ledger thead th.num {
+  text-align: right;
+}
+
+.ledger tbody td {
+  height: var(--row-height);
+  padding: 0 var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.ledger tbody tr {
+  transition: background var(--dur-2) var(--ease-move);
+}
+
+.ledger tbody tr:hover {
+  background: var(--color-bg-hover);
+}
+
+/* 差异行：左侧主色条 + 浅色底，颜色不单独承载含义（另有图标与文字） */
+.ledger tbody tr.is-flagged td {
+  background: var(--verdict-diff-surface);
+}
+
+/* 核对表的行可聚焦（键盘用户也要能开抽屉）：焦点环走同一份令牌。 */
+.ledger tbody tr:focus-visible {
+  outline: var(--ring-width) solid var(--color-ring);
+  outline-offset: calc(-1 * var(--ring-width));
+}
+
+.ledger tbody tr:focus-visible td {
+  background: var(--color-bg-selected);
+}
+
+/* 选中行：主色浅底，与悬停（中性浅底）可区分 */
+.ledger tbody tr.is-selected td {
+  background: var(--color-bg-selected);
+}
+
+.table-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.table-foot__hint {
+  color: var(--color-text-placeholder);
+}
+
+/* 筛选控件：下拉 + 标签（标签在上，控件在下，宽度对齐表格列） */
+.field-select {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field-select__label {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+}
+
+/* 下拉框：跟输入框同一套边框与焦点环 */
+.field-select .field {
+  height: var(--control-height-sm);
+  padding: 0 var(--space-2);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+/* 核对表：13 列并排时不塌——列宽不够就横向滚，不压扁数字列 */
+.ledger {
+  min-width: var(--ledger-min-width);
+}
+
+.ledger tbody td.num,
+.ledger tbody th.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  text-align: right;
+}
+
+/* 依据原文摘录列：长文本截断 + 悬停看全文（表宽有限，全展开会把表撑爆） */
+.ledger tbody td[data-column='basis_excerpt'] {
+  max-width: var(--ledger-text-max-width);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ledger tbody td[data-column='basis_clause'] {
+  max-width: var(--ledger-text-max-width);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 分页条 */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.pager__count {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.pager__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.pager__page {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  padding: 0 var(--space-2);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background var(--dur-1) var(--ease-move);
+}
+
+/* 上一页的箭头朝左：同一个图标旋转，不另找一个图标资源 */
+.pager__page[aria-label='上一页'] .icon {
+  transform: rotate(180deg);
+}
+
+.pager__page:hover:not(:disabled) {
+  background: var(--color-bg-hover);
+}
+
+.pager__page:active:not(:disabled) {
+  background: var(--color-bg-selected);
+}
+
+.pager__page:focus-visible {
+  outline: var(--ring-width) solid var(--color-ring);
+  outline-offset: var(--ring-offset);
+}
+
+.pager__page:disabled {
+  color: var(--color-text-placeholder);
+  background: var(--color-bg-subtle);
+  cursor: not-allowed;
+}
+
+.pager__page.is-current {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: var(--weight-semibold);
+}
+
+/* -----------------------------------------------------------------------------
+ * 七、右侧详情抽屉（实时工作台④）
+ *
+ * 三态：closed（还没点开条目，摆空态）/ open（摆详情）/ closing（出场中）。
+ * 进出场用第三档时长 `--dur-3`（240ms）；`prefers-reduced-motion` 下
+ * `tokens.css` 把四档时长归零，动效自动降级为静态。
+ * -------------------------------------------------------------------------- */
+
+.drawer {
+  position: sticky;
+  top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  /* 内容区可能很长，抽屉自己内部滚动，页面不跟着长 */
+  max-height: calc(100vh - var(--space-10));
+  overflow-y: auto;
+}
+
+.drawer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* 空态与内容区互斥：closed / closing 摆空态，open 摆详情。 */
+.drawer__empty {
+  display: block;
+}
+
+.drawer__body {
+  display: none;
+}
+
+.drawer[data-state='open'] .drawer__empty {
+  display: none;
+}
+
+.drawer[data-state='open'] .drawer__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: drawer-in var(--dur-3) var(--ease-enter) both;
+}
+
+.drawer[data-state='closing'] .drawer__empty {
+  display: none;
+}
+
+.drawer[data-state='closing'] .drawer__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: drawer-out var(--dur-3) var(--ease-exit) both;
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--space-3));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawer-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(var(--space-3));
+  }
+}
+
+/* 抽屉里的分块：每块一个标题 + 一块内容，之间留够呼吸。 */
+.drawer__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* 结论徽标与条目编号并排一行。 */
+.drawer__head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* 勾稽分项的取值状态列（小字；缺失原因跟着金额一起出现）。 */
+.drawer__state {
+  color: var(--color-text-secondary);
+  font-size: var(--text-2xs);
+  text-align: right;
+  white-space: normal;
+}
+
+.drawer__state[data-state='not_reported'],
+.drawer__state[data-state='not_taken'] {
+  color: var(--color-warning);
+}
+
+/* 勾稽分项表：标签列不换行，金额列右对齐等宽。 */
+.mini-table--drawer th {
+  width: 38%;
+  white-space: nowrap;
+}
+
+.mini-table--drawer td {
+  width: 26%;
+}
+
+/* 两式复算：式子全文 + 平不平。 */
+.drawer__identity {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-left: var(--ring-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-subtle);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+.drawer__identity-label {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.drawer__identity-text {
+  font-variant-numeric: tabular-nums;
+}
+
+.drawer__identity-mark {
+  font-weight: var(--weight-semibold);
+}
+
+.drawer__identity.is-balanced {
+  border-left-color: var(--color-success);
+}
+
+.drawer__identity.is-balanced .drawer__identity-mark {
+  color: var(--color-success);
+}
+
+.drawer__identity.is-unbalanced {
+  border-left-color: var(--color-danger);
+}
+
+.drawer__identity.is-unbalanced .drawer__identity-mark {
+  color: var(--color-danger);
+}
+
+.drawer__note {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+/* 缺哪个键：指名，不留白。 */
+.drawer__missing {
+  padding: var(--space-3);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-sm);
+  background: var(--color-warning-subtle);
+}
+
+.drawer__missing-title {
+  margin: 0 0 var(--space-1);
+  color: var(--color-warning);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+}
+
+.drawer__missing-list {
+  margin: 0;
+  padding-left: var(--space-4);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+/* 中文理由：逐条列出。 */
+.drawer__reasons {
+  margin: 0;
+  padding-left: var(--space-4);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+.drawer__reasons li + li {
+  margin-top: var(--space-1);
+}
+
+.drawer__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+}
+
+.drawer__subtitle {
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-secondary);
+}
+
+.drawer__quote {
+  padding: var(--space-3);
+  background: var(--color-bg-subtle);
+  border-left: var(--ring-width) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+.drawer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.kv {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.kv__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.kv__row dt {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.kv__row dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  text-align: right;
+}
+
+.mini-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.mini-table th {
+  padding: var(--space-1) 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-regular);
+  text-align: left;
+}
+
+.mini-table td {
+  padding: var(--space-1) 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.mini-table th,
+.mini-table td {
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* -----------------------------------------------------------------------------
+ * 八、按钮（默认 / 悬停 / 按下 / 焦点可见 / 禁用 / 加载）
+ * -------------------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  height: var(--control-height-md);
+  padding: 0 var(--space-4);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background var(--dur-2) var(--ease-move),
+    border-color var(--dur-2) var(--ease-move),
+    box-shadow var(--dur-1) var(--ease-move),
+    transform var(--dur-1) var(--ease-move);
+}
+
+.btn:hover,
+.btn.is-hover {
+  background: var(--color-bg-hover);
+}
+
+.btn:active,
+.btn.is-active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-none);
+}
+
+.btn:focus-visible,
+.btn.is-focus {
+  outline: var(--ring-width) solid var(--color-ring);
+  outline-offset: var(--ring-offset);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-placeholder);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn--primary:hover,
+.btn--primary.is-hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn--primary:active,
+.btn--primary.is-active {
+  background: var(--color-primary-active);
+}
+
+.btn--primary:disabled,
+.btn--primary[aria-disabled="true"] {
+  background: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-placeholder);
+}
+
+.btn--secondary {
+  background: var(--color-bg-card);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-secondary);
+}
+
+.btn--ghost:hover,
+.btn--ghost.is-hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.btn--sm {
+  height: var(--control-height-sm);
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.btn.is-loading {
+  cursor: progress;
+}
+
+/* -----------------------------------------------------------------------------
+ * 九、表单
+ * -------------------------------------------------------------------------- */
+
+.field-search {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.field-search .icon {
+  position: absolute;
+  inset-inline-start: var(--space-3);
+  color: var(--color-text-placeholder);
+  pointer-events: none;
+}
+
+.field-search .field {
+  padding-inline-start: var(--space-8);
+}
+
+.field {
+  height: var(--control-height-md);
+  min-width: 0;
+  padding: 0 var(--space-3);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: var(--text-base);
+}
+
+.field::placeholder {
+  color: var(--color-text-placeholder);
+}
+
+.field:hover {
+  border-color: var(--color-border-strong);
+}
+
+.field:focus-visible,
+.field.is-focus {
+  outline: var(--ring-width) solid var(--color-ring);
+  outline-offset: var(--ring-offset);
+  border-color: var(--color-ring);
+}
+
+.field:disabled {
+  background: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-placeholder);
+  cursor: not-allowed;
+}
+
+.field.is-invalid {
+  border-color: var(--color-danger);
+}
+
+.field-error {
+  color: var(--color-danger);
+  font-size: var(--text-xs);
+}
+
+/* -----------------------------------------------------------------------------
+ * 十、徽标 / 标签
+ * -------------------------------------------------------------------------- */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--control-height-sm);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+  white-space: nowrap;
+}
+
+.badge--match {
+  background: var(--verdict-match-surface);
+  color: var(--verdict-match);
+}
+
+.badge--diff {
+  background: var(--verdict-diff-surface);
+  color: var(--verdict-diff);
+}
+
+.badge--undecidable {
+  background: var(--verdict-undecidable-surface);
+  color: var(--verdict-undecidable);
+}
+
+.badge--refuse {
+  background: var(--verdict-refuse-surface);
+  color: var(--verdict-refuse);
+}
+
+.badge--neutral {
+  background: var(--color-bg-subtle);
+  color: var(--color-text-secondary);
+}
+
+.badge--running {
+  background: var(--color-primary-subtle);
+  color: var(--color-primary);
+}
+
+.badge--held {
+  background: var(--color-warning-subtle);
+  color: var(--color-warning);
+}
+
+.badge--receipted {
+  background: var(--color-success-subtle);
+  color: var(--color-success);
+}
+
+/*
+ * 批次状态徽标（实时工作台①）。
+ * 取色走令牌里的批次状态色（--batch-*），不另写死色值。
+ */
+.badge--pending {
+  background: var(--color-bg-subtle);
+  color: var(--batch-pending);
+}
+
+.badge--submitted {
+  background: var(--color-info-subtle);
+  color: var(--batch-submitted);
+}
+
+.badge--archived {
+  background: var(--color-bg-subtle);
+  color: var(--batch-archived);
+}
+
+.badge--failed {
+  background: var(--color-danger-subtle);
+  color: var(--batch-failed);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: var(--control-height-sm);
+  padding: 0 var(--space-2);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: var(--text-2xs);
+}
+
+.tag--mono {
+  font-family: var(--font-mono);
+}
+
+/* -----------------------------------------------------------------------------
+ * 十一、空态 / 错态 / 加载态
+ * -------------------------------------------------------------------------- */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  text-align: center;
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-card);
+}
+
+.empty-state__icon {
+  width: var(--space-8);
+  height: var(--space-8);
+  color: var(--color-text-placeholder);
+}
+
+.empty-state__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.empty-state__desc {
+  color: var(--color-text-placeholder);
+  font-size: var(--text-xs);
+}
+
+.error-state {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-danger-subtle);
+  border: 1px solid var(--color-danger);
+  border-left-width: var(--ring-width);
+  border-radius: var(--radius-md);
+}
+
+.error-state__icon {
+  width: var(--space-5);
+  height: var(--space-5);
+  color: var(--color-danger);
+}
+
+.error-state__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.error-state__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-danger);
+}
+
+.error-state__desc {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.skeleton-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.skeleton {
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-sm);
+  animation: pulse var(--dur-pulse) var(--ease-move) infinite;
+}
+
+.skeleton--title {
+  height: var(--space-4);
+  width: 40%;
+}
+
+.skeleton--row {
+  height: var(--space-3);
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * 十二、状态样板区
+ * -------------------------------------------------------------------------- */
+
+.gallery {
+  padding: 0 var(--space-8) var(--space-10);
+}
+
+.gallery__title {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+}
+
+.gallery__desc {
+  margin-top: var(--space-1);
+  max-width: 72ch;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+.gallery__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.gallery__cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.gallery__cell-title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.gallery__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gallery__note {
+  color: var(--color-text-placeholder);
+  font-size: var(--text-2xs);
+}
+
+/* -----------------------------------------------------------------------------
+ * 十三、响应式（1440 / 1024 / 768 三档不塌）
+ * -------------------------------------------------------------------------- */
+
+/*
+ * 八步并排只在**够宽**时成立：主屏左边是批次列表、右边是详情抽屉，
+ * 中间这一列在 1440px 屏上只有七百多像素——八等分之后一格八十多像素，
+ * 步骤名会被挤成竖排单字，跳过原因更是读不下去。
+ *
+ * 所以 1600px 以下改四列两行：格子宽到一百七、八十像素，步骤名一行放得下，
+ * 跳过原因也能读完。八步一步不少，只是排成两行。
+ */
+@media (max-width: 1600px) {
+  .trace {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1280px) {
+  .app-body {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  }
+
+  .drawer {
+    position: static;
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .app-body {
+    padding: var(--space-5) var(--space-5) var(--space-8);
+  }
+
+  .gallery {
+    padding: 0 var(--space-5) var(--space-8);
+  }
+
+  .trace {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .gallery__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* 窄屏隐藏次要列，表格不靠横向滚动撑破页面（这两列信息在抽屉里仍看得到） */
+  .ledger .col-optional {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .trace {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trace--mini {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .gallery__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-header {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .app-header__actions {
+    align-items: flex-start;
+  }
+
+  .reason-line {
+    text-align: left;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * 十四、动效降级（与 tokens.css 的降级块叠加）
+ * -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .icon--spin,
+  .trace__step[data-state="running"] .icon,
+  .stream-state .icon,
+  .skeleton {
+    animation: none;
+  }
+
+  .btn:active,
+  .btn.is-active {
+    transform: none;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * 十五、隐藏态
+ *
+ * `hidden` 属性必须真的隐藏：`.empty-state` / `.error-state` 这些类自带
+ * `display: flex`，会把浏览器默认的 `[hidden] { display: none }` 盖掉——
+ * 于是「隐藏」的元素照样显示，页面出现两个空态叠在一起。
+ * -------------------------------------------------------------------------- */
+
+[hidden] {
+  display: none !important;
+}
+
+/* -----------------------------------------------------------------------------
+ * 十六、差异项双人确认 + 提交按钮禁用态（实时工作台⑤）
+ *
+ * ## 禁用态是业务态
+ *
+ * 提交按钮灰着的时候，旁边的**原因行**是这一屏最该被看见的话：
+ * 「12 条差异待确认，其中 3 条缺财务科结算岗确认」。只给一个灰按钮，
+ * 医保办会以为页面坏了（按钮看着能点、点了没反应，是这套系统最容易招骂
+ * 的地方）。
+ *
+ * 原因行有三种语气：放行（ready）/ 挡住（blocked）/ 没数据（idle）。
+ * 语气只改颜色与图标，**文字自带全部信息**——色觉差异的用户读文字就够。
+ *
+ * ## 确认面板
+ *
+ * 三件套：岗位选择、确认人署名、确认通过 / 驳回。已确认的岗位挂徽标，
+ * 让第二个人看得到「这一条是不是已经有人签过了」。
+ * -------------------------------------------------------------------------- */
+
+.reason-line__text {
+  min-width: 0;
+}
+
+.reason-line[data-tone='ready'] {
+  color: var(--color-success);
+}
+
+.reason-line[data-tone='ready'] .icon {
+  color: var(--color-success);
+}
+
+.reason-line[data-tone='blocked'] {
+  color: var(--color-warning);
+}
+
+.reason-line[data-tone='blocked'] .icon {
+  color: var(--color-warning);
+}
+
+.reason-line[data-tone='idle'] .icon {
+  color: var(--color-info);
+}
+
+/* 确认面板（抽屉内） */
+.confirm {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.confirm__state {
+  margin: var(--space-1) 0 var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.confirm__state[data-state='confirmed'] {
+  color: var(--color-success);
+}
+
+.confirm__state[data-state='rejected'] {
+  color: var(--color-danger);
+}
+
+.confirm__state[data-state='pending'] {
+  color: var(--color-warning);
+}
+
+.confirm__signed {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.confirm__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: end;
+}
+
+.confirm__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.confirm__hint {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+/* 轨迹条上「挂起确认」那一步的进度注记 */
+.trace__note {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+/* 窄屏：确认面板的表单改单列，按钮各占一行。 */
+@media (max-width: 768px) {
+  .confirm__form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .confirm__actions {
+    flex-direction: column;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * 十七、三态文案块 + toast + 破坏性操作二次确认（实时工作台⑥）
+ *
+ * ## 三态为什么各有各的类
+ *
+ * 加载 / 空 / 错三态用**三个不同的类**（`state-block` + `data-state`），
+ * 不是同一个盒子换文字。理由是它们的**结构**不同：加载态是骨架、空态是
+ * 居中的一段说明、错态是左图标右说明 + 处置动作。混成一个盒子，最后一定
+ * 会写成「都居中、都一个图标」——那不是三态，是三个文案。
+ *
+ * ## toast 与对话框的层级
+ *
+ * toast 走 `--z-toast`（最上，瞬时反馈）；对话框走 `--z-modal`（遮罩 +
+ * 焦点锁在框内）。破坏性操作的二次确认是**模态**：Esc 与点遮罩都等于
+ * 「不执行」，只有一个按钮是「执行」。
+ * -------------------------------------------------------------------------- */
+
+.state-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.state-block__note {
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+}
+
+/* 空态的下一步动作：与说明分开一行，让人一眼找到「该做什么」。 */
+.empty-state__action {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+/* 错态的三段：标题（发生了什么）/ 说明（为什么）/ 动作（找谁做什么）。 */
+.error-state__action {
+  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.error-state__code {
+  color: var(--color-text-placeholder);
+  font-size: var(--text-2xs);
+}
+
+/* 两类错各有语气色：凭据失效是「必须处理」（危险），另两类是「等人来」
+ * （警告）。颜色不单独承载含义——标题与文字已经把话说全了。 */
+.error-state[data-tone='danger'] {
+  background: var(--color-danger-subtle);
+  border-color: var(--color-danger);
+}
+
+.error-state[data-tone='danger'] .error-state__icon {
+  color: var(--color-danger);
+}
+
+.error-state[data-tone='danger'] .error-state__title {
+  color: var(--color-danger);
+}
+
+.error-state[data-tone='warning'] {
+  background: var(--color-warning-subtle);
+  border-color: var(--color-warning);
+}
+
+.error-state[data-tone='warning'] .error-state__icon {
+  color: var(--color-warning);
+}
+
+.error-state[data-tone='warning'] .error-state__title {
+  color: var(--color-warning);
+}
+
+/* 危险按钮：破坏性动作的确认按钮（撤回 / 重跑）。 */
+.btn--danger {
+  background: var(--color-danger);
+  border-color: var(--color-danger);
+  color: var(--color-on-danger);
+}
+
+.btn--danger:hover,
+.btn--danger.is-hover {
+  background: var(--color-danger-hover);
+  border-color: var(--color-danger-hover);
+}
+
+.btn--danger:active,
+.btn--danger.is-active {
+  background: var(--color-danger-hover);
+}
+
+.btn--danger:disabled,
+.btn--danger[aria-disabled='true'] {
+  background: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-placeholder);
+}
+
+/* -----------------------------------------------------------------------------
+ * toast（操作反馈）
+ * -------------------------------------------------------------------------- */
+
+.toast-host {
+  position: fixed;
+  inset-block-start: var(--space-5);
+  inset-inline-end: var(--space-5);
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 360px;
+  max-width: calc(100vw - var(--space-8));
+  pointer-events: none;
+}
+
+.toast-host__item {
+  pointer-events: auto;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-strong);
+  border-inline-start-width: var(--ring-width);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-raised);
+  animation: overlay-in var(--dur-3) var(--ease-enter);
+}
+
+.toast[data-tone='success'] {
+  border-inline-start-color: var(--color-success);
+}
+
+.toast[data-tone='error'] {
+  border-inline-start-color: var(--color-danger);
+}
+
+.toast[data-tone='info'] {
+  border-inline-start-color: var(--color-info);
+}
+
+.toast__icon {
+  width: var(--space-5);
+  height: var(--space-5);
+  color: var(--color-text-secondary);
+}
+
+.toast[data-tone='success'] .toast__icon {
+  color: var(--color-success);
+}
+
+.toast[data-tone='error'] .toast__icon {
+  color: var(--color-danger);
+}
+
+.toast[data-tone='info'] .toast__icon {
+  color: var(--color-info);
+}
+
+.toast__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast__title {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.toast__message {
+  margin-block-start: var(--space-1);
+  color: var(--color-text-secondary);
+  font-size: var(--text-xs);
+  word-break: break-word;
+}
+
+.toast__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-sm);
+  height: var(--control-height-sm);
+  padding: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-placeholder);
+  cursor: pointer;
+  transition:
+    background var(--dur-2) var(--ease-move),
+    color var(--dur-2) var(--ease-move);
+}
+
+.toast__close:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text-primary);
+}
+
+.toast__close:focus-visible {
+  outline: var(--ring-width) solid var(--color-ring);
+  outline-offset: var(--ring-offset);
+}
+
+.toast__close .icon {
+  width: var(--space-4);
+  height: var(--space-4);
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* -----------------------------------------------------------------------------
+ * 破坏性操作的二次确认（模态）
+ * -------------------------------------------------------------------------- */
+
+.dialog-root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  /* 遮罩只压暗背景：用半透明底色，不给容器加 opacity——加了会把
+     对话框本身也变半透明，文字糊在后面的内容上。 */
+  background: var(--color-overlay);
+}
+
+.dialog {
+  width: 560px;
+  max-width: 100%;
+  animation: overlay-in var(--dur-3) var(--ease-enter);
+}
+
+.dialog__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-modal);
+}
+
+.dialog__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  color: var(--color-danger);
+}
+
+.dialog__icon {
+  width: var(--space-5);
+  height: var(--space-5);
+  color: var(--color-danger);
+}
+
+.dialog__desc {
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+/* 后果清单：每一条都是「点下去会发生什么」。 */
+.dialog__consequences {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  list-style: none;
+  background: var(--color-bg-subtle);
+  border-radius: var(--radius-md);
+}
+
+.dialog__consequence {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--color-text-primary);
+  font-size: var(--text-sm);
+}
+
+.dialog__consequence .icon {
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
+  margin-block-start: var(--space-1);
+  color: var(--color-text-placeholder);
+}
+
+.dialog__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+/* -----------------------------------------------------------------------------
+ * 视图切换（换批次时的一次轻过渡）
+ *
+ * 「路由切换」在本产品里没有路由——换一批就是换视图。用一次 320ms 的淡入
+ * 告诉操作的人「内容换了」，比突然整块替换好认。动效只此一处。
+ * -------------------------------------------------------------------------- */
+
+.workspace.is-switching .card {
+  animation: view-switch var(--dur-4) var(--ease-move);
+}
+
+@keyframes view-switch {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* 破坏性动作区：侧栏里两枚次按钮，挨着经办人署名。 */
+.sidebar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-block: var(--space-2);
+}
+
+.sidebar__operator {
+  margin-block: var(--space-2);
+}
+
+/* -----------------------------------------------------------------------------
+ * 响应式第四档：390px（手机）
+ *
+ * 结算日的人不都在电脑前——手机上也要能看一眼这批跑到哪了。390 档下：
+ * 批次列表与核对表各占一屏；详情抽屉**改成全屏**（半屏抽屉在 390px 上
+ * 只能看到标题）。
+ * -------------------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .app-header {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .app-body {
+    padding: var(--space-4) var(--space-4) var(--space-8);
+  }
+
+  .card__head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .card__tools {
+    flex-wrap: wrap;
+  }
+
+  .toast-host {
+    inset-inline: var(--space-4);
+    width: auto;
+  }
+
+  /* 抽屉改全屏：390px 上半屏抽屉连一行依据条款都放不下。 */
+  .drawer {
+    position: fixed;
+    inset: 0;
+    width: auto;
+    max-width: none;
+    border-inline-start: none;
+    border-radius: 0;
+    z-index: var(--z-drawer);
+  }
+
+  .dialog__actions {
+    flex-direction: column-reverse;
+  }
+}
+
+/* 动效降级：减少动效偏好下，四档时长在 tokens.css 里已归零，这里再把
+ * 三处一次性动效关掉。 */
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .dialog,
+  .workspace.is-switching .card {
+    animation: none;
+  }
+}

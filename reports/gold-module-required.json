@@ -1,0 +1,3466 @@
+{
+  "module": "required-fields",
+  "rule": "R7",
+  "rule_name": "必填非空与「缺失 ≠ 零」",
+  "rule_basis": [
+    "医保结算清单字段规范 §3",
+    "医保结算清单字段规范 §1"
+  ],
+  "basis_excerpt": "有则必填，无则空项；所有项目均为必填数据指标。",
+  "basis_source_note": "domain/dictionaries/医保结算清单字段规范.md §3 填报硬规则 3（官方填写规范照抄级口径）；§1 医疗收费信息 98 项",
+  "source": "tests/gold/cases.jsonl",
+  "totals": {
+    "cases": 66,
+    "judgement_set": 62,
+    "conflict_pending_review": 4
+  },
+  "scope_note": "本模块的结论是「必填口径齐不齐」这一层的子结论，不是整条记录的四态结论（整条汇流由判定内核⑧承担）。这里的「齐全」只说明必填项没有空项。",
+  "counts": {
+    "complete": 57,
+    "missing": 5
+  },
+  "counts_all_cases": {
+    "complete": 61,
+    "missing": 5
+  },
+  "error_code_distribution": {
+    "required_field_missing": 5
+  },
+  "missing_field_distribution": {
+    "医疗机构代码": 1,
+    "互认项目编码": 1,
+    "互认目录版本": 1,
+    "目录原价": 1,
+    "检查费": 1
+  },
+  "cases": [
+    {
+      "case_id": "GOLD-0001",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0002",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0003",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0004",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0005",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0006",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0007",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0008",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0009",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0010",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0011",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0012",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0013",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0014",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0015",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0016",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0017",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0018",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0019",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0020",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0021",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0022",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0023",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0024",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0025",
+      "category": "refuse_hit",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0026",
+      "category": "refuse_hit",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0027",
+      "category": "refuse_hit",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0028",
+      "category": "refuse_hit",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0029",
+      "category": "refuse_hit",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0030",
+      "category": "refuse_hit",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0031",
+      "category": "catalog_out_of_scope",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0032",
+      "category": "catalog_out_of_scope",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0033",
+      "category": "no_hr_flag",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0034",
+      "category": "no_hr_flag",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0035",
+      "category": "scope_not_covered",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0036",
+      "category": "scope_not_covered",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0037",
+      "category": "refuse_unmarked",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0038",
+      "category": "refuse_unmarked",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0039",
+      "category": "refuse_unmarked",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0040",
+      "category": "refuse_unmarked",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0041",
+      "category": "refuse_unmarked",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0042",
+      "category": "refuse_unmarked",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0043",
+      "category": "refuse_invalid_code",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0044",
+      "category": "refuse_invalid_code",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0045",
+      "category": "refuse_invalid_code",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0046",
+      "category": "refuse_evidence_mismatch",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0047",
+      "category": "refuse_evidence_mismatch",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0048",
+      "category": "refuse_evidence_incomplete",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0049",
+      "category": "reconcile_unbalanced",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号",
+        "医保结算清单字段规范 §1"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "unbalanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0050",
+      "category": "reconcile_unbalanced",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号",
+        "医保结算清单字段规范 §1"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "unbalanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0051",
+      "category": "reconcile_unbalanced",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "unbalanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0052",
+      "category": "reconcile_unbalanced",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "unbalanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0053",
+      "category": "entity_key_missing",
+      "status": "missing",
+      "verdict": "undetermined",
+      "rule": "R7",
+      "reasons": [
+        "必填项未填报：医疗机构代码（定点医疗机构 H 码（医保发〔2019〕55号 附件））"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [
+        "required_field_missing"
+      ],
+      "missing_fields": [
+        {
+          "key": "institution_code",
+          "label": "医疗机构代码",
+          "kind": "text",
+          "state": "missing",
+          "block": "record"
+        }
+      ],
+      "missing_blocks": [
+        "record"
+      ],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0054",
+      "category": "entity_key_missing",
+      "status": "missing",
+      "verdict": "undetermined",
+      "rule": "R7",
+      "reasons": [
+        "必填项未填报：互认项目编码（互认目录版本下的目录项目编码）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [
+        "required_field_missing"
+      ],
+      "missing_fields": [
+        {
+          "key": "project_code",
+          "label": "互认项目编码",
+          "kind": "text",
+          "state": "missing",
+          "block": "record"
+        }
+      ],
+      "missing_blocks": [
+        "record"
+      ],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0055",
+      "category": "entity_key_missing",
+      "status": "missing",
+      "verdict": "undetermined",
+      "rule": "R7",
+      "reasons": [
+        "必填项未填报：互认目录版本（出站报文 body.catalog_version）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [
+        "required_field_missing"
+      ],
+      "missing_fields": [
+        {
+          "key": "catalog_version",
+          "label": "互认目录版本",
+          "kind": "text",
+          "state": "missing",
+          "block": "record"
+        }
+      ],
+      "missing_blocks": [
+        "record"
+      ],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0056",
+      "category": "mapping_missing",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "gold_note_names_missing": true,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0057",
+      "category": "required_missing",
+      "status": "missing",
+      "verdict": "undetermined",
+      "rule": "R7",
+      "reasons": [
+        "必填金额缺失：目录原价（出站报文 items[].original_amount）——缺失不等于 0，不参与勾稽与合计校验"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [
+        "required_field_missing"
+      ],
+      "missing_fields": [
+        {
+          "key": "original_amount",
+          "label": "目录原价",
+          "kind": "amount",
+          "state": "missing",
+          "block": "record"
+        }
+      ],
+      "missing_blocks": [
+        "record"
+      ],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "医保结算清单字段规范 §3"
+      ],
+      "gold_note_names_missing": true,
+      "basis_covers_gold": true,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0058",
+      "category": "required_missing",
+      "status": "missing",
+      "verdict": "undetermined",
+      "rule": "R7",
+      "reasons": [
+        "必填金额缺失：检查费（结算清单 医疗收费信息 · 14 类费用之「检查费」）——缺失不等于 0，不参与勾稽与合计校验"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3",
+        "医保结算清单字段规范 §1"
+      ],
+      "error_codes": [
+        "required_field_missing"
+      ],
+      "missing_fields": [
+        {
+          "key": "检查",
+          "label": "检查费",
+          "kind": "amount",
+          "state": "missing",
+          "block": "charge_amounts"
+        }
+      ],
+      "missing_blocks": [
+        "charge_amounts"
+      ],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "医保结算清单字段规范 §3",
+        "医保结算清单字段规范 §1"
+      ],
+      "gold_note_names_missing": true,
+      "basis_covers_gold": true,
+      "reconcile_status": "undetermined",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0059",
+      "category": "payable_counter_example",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十八条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0060",
+      "category": "payable_counter_example",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十八条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0061",
+      "category": "payable_counter_example",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0062",
+      "category": "payable_counter_example",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0063",
+      "category": "conflict_pending_review",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0064",
+      "category": "conflict_pending_review",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": true,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0065",
+      "category": "conflict_pending_review",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "unbalanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0066",
+      "category": "conflict_pending_review",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    }
+  ],
+  "complete_cases": [
+    {
+      "case_id": "GOLD-0001",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0002",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0003",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0004",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0005",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0006",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0007",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0008",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0009",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0010",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0011",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0012",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0013",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0014",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0015",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0016",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0017",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0018",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0019",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0020",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0021",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0022",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条",
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0023",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0024",
+      "category": "consistent_clean",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0025",
+      "category": "refuse_hit",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0026",
+      "category": "refuse_hit",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0027",
+      "category": "refuse_hit",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0028",
+      "category": "refuse_hit",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0029",
+      "category": "refuse_hit",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0030",
+      "category": "refuse_hit",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "命中第十九条",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0031",
+      "category": "catalog_out_of_scope",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0032",
+      "category": "catalog_out_of_scope",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0033",
+      "category": "no_hr_flag",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0034",
+      "category": "no_hr_flag",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0035",
+      "category": "scope_not_covered",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0036",
+      "category": "scope_not_covered",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0037",
+      "category": "refuse_unmarked",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0038",
+      "category": "refuse_unmarked",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0039",
+      "category": "refuse_unmarked",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0040",
+      "category": "refuse_unmarked",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0041",
+      "category": "refuse_unmarked",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0042",
+      "category": "refuse_unmarked",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0043",
+      "category": "refuse_invalid_code",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0044",
+      "category": "refuse_invalid_code",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0045",
+      "category": "refuse_invalid_code",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0046",
+      "category": "refuse_evidence_mismatch",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0047",
+      "category": "refuse_evidence_mismatch",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0048",
+      "category": "refuse_evidence_incomplete",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0049",
+      "category": "reconcile_unbalanced",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号",
+        "医保结算清单字段规范 §1"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "unbalanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0050",
+      "category": "reconcile_unbalanced",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号",
+        "医保结算清单字段规范 §1"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "unbalanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0051",
+      "category": "reconcile_unbalanced",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "unbalanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0052",
+      "category": "reconcile_unbalanced",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "unbalanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0056",
+      "category": "mapping_missing",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "gold_note_names_missing": true,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0059",
+      "category": "payable_counter_example",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十八条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0060",
+      "category": "payable_counter_example",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十八条",
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0061",
+      "category": "payable_counter_example",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0062",
+      "category": "payable_counter_example",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    }
+  ],
+  "missing_cases": [
+    {
+      "case_id": "GOLD-0053",
+      "category": "entity_key_missing",
+      "status": "missing",
+      "verdict": "undetermined",
+      "rule": "R7",
+      "reasons": [
+        "必填项未填报：医疗机构代码（定点医疗机构 H 码（医保发〔2019〕55号 附件））"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [
+        "required_field_missing"
+      ],
+      "missing_fields": [
+        {
+          "key": "institution_code",
+          "label": "医疗机构代码",
+          "kind": "text",
+          "state": "missing",
+          "block": "record"
+        }
+      ],
+      "missing_blocks": [
+        "record"
+      ],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0054",
+      "category": "entity_key_missing",
+      "status": "missing",
+      "verdict": "undetermined",
+      "rule": "R7",
+      "reasons": [
+        "必填项未填报：互认项目编码（互认目录版本下的目录项目编码）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [
+        "required_field_missing"
+      ],
+      "missing_fields": [
+        {
+          "key": "project_code",
+          "label": "互认项目编码",
+          "kind": "text",
+          "state": "missing",
+          "block": "record"
+        }
+      ],
+      "missing_blocks": [
+        "record"
+      ],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0055",
+      "category": "entity_key_missing",
+      "status": "missing",
+      "verdict": "undetermined",
+      "rule": "R7",
+      "reasons": [
+        "必填项未填报：互认目录版本（出站报文 body.catalog_version）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [
+        "required_field_missing"
+      ],
+      "missing_fields": [
+        {
+          "key": "catalog_version",
+          "label": "互认目录版本",
+          "kind": "text",
+          "state": "missing",
+          "block": "record"
+        }
+      ],
+      "missing_blocks": [
+        "record"
+      ],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0057",
+      "category": "required_missing",
+      "status": "missing",
+      "verdict": "undetermined",
+      "rule": "R7",
+      "reasons": [
+        "必填金额缺失：目录原价（出站报文 items[].original_amount）——缺失不等于 0，不参与勾稽与合计校验"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [
+        "required_field_missing"
+      ],
+      "missing_fields": [
+        {
+          "key": "original_amount",
+          "label": "目录原价",
+          "kind": "amount",
+          "state": "missing",
+          "block": "record"
+        }
+      ],
+      "missing_blocks": [
+        "record"
+      ],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "医保结算清单字段规范 §3"
+      ],
+      "gold_note_names_missing": true,
+      "basis_covers_gold": true,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0058",
+      "category": "required_missing",
+      "status": "missing",
+      "verdict": "undetermined",
+      "rule": "R7",
+      "reasons": [
+        "必填金额缺失：检查费（结算清单 医疗收费信息 · 14 类费用之「检查费」）——缺失不等于 0，不参与勾稽与合计校验"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3",
+        "医保结算清单字段规范 §1"
+      ],
+      "error_codes": [
+        "required_field_missing"
+      ],
+      "missing_fields": [
+        {
+          "key": "检查",
+          "label": "检查费",
+          "kind": "amount",
+          "state": "missing",
+          "block": "charge_amounts"
+        }
+      ],
+      "missing_blocks": [
+        "charge_amounts"
+      ],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "医保结算清单字段规范 §3",
+        "医保结算清单字段规范 §1"
+      ],
+      "gold_note_names_missing": true,
+      "basis_covers_gold": true,
+      "reconcile_status": "undetermined",
+      "reconcile_gate_held": true
+    }
+  ],
+  "conflict_cases": [
+    {
+      "case_id": "GOLD-0063",
+      "category": "conflict_pending_review",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0064",
+      "category": "conflict_pending_review",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "gold_note_names_missing": true,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0065",
+      "category": "conflict_pending_review",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "unbalanced",
+      "reconcile_gate_held": true
+    },
+    {
+      "case_id": "GOLD-0066",
+      "category": "conflict_pending_review",
+      "status": "complete",
+      "verdict": "consistent",
+      "rule": null,
+      "reasons": [
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）"
+      ],
+      "basis_clauses": [
+        "医保结算清单字段规范 §3"
+      ],
+      "error_codes": [],
+      "missing_fields": [],
+      "missing_blocks": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "gold_note_names_missing": false,
+      "basis_covers_gold": false,
+      "reconcile_status": "balanced",
+      "reconcile_gate_held": true
+    }
+  ],
+  "false_alarms": [],
+  "missed": [],
+  "also_caught_elsewhere": [
+    {
+      "case_id": "GOLD-0053",
+      "category": "entity_key_missing",
+      "missing_fields": [
+        "医疗机构代码"
+      ],
+      "note": "缺失的根因在别的规则上（实体键缺失 → R8 孤儿记录），R7 同时命中必填口径"
+    },
+    {
+      "case_id": "GOLD-0054",
+      "category": "entity_key_missing",
+      "missing_fields": [
+        "互认项目编码"
+      ],
+      "note": "缺失的根因在别的规则上（实体键缺失 → R8 孤儿记录），R7 同时命中必填口径"
+    },
+    {
+      "case_id": "GOLD-0055",
+      "category": "entity_key_missing",
+      "missing_fields": [
+        "互认目录版本"
+      ],
+      "note": "缺失的根因在别的规则上（实体键缺失 → R8 孤儿记录），R7 同时命中必填口径"
+    }
+  ],
+  "reconcile_gate_violations": [],
+  "checks": {
+    "counts_sum_to_judgement_set": true,
+    "counts_sum_to_all_cases": true,
+    "every_missing_names_reason": true,
+    "every_missing_names_missing_field": true,
+    "gold_required_missing_cases_all_caught": true,
+    "no_false_alarm_on_gold_consistent": true,
+    "basis_covers_gold": true,
+    "reconcile_gate_never_reports_balanced": true,
+    "conflict_excluded": true
+  }
+}

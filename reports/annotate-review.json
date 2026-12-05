@@ -1,0 +1,111 @@
+{
+  "generated_from": "/Users/kamini/Desktop/RUN/Agent-GIT-CLAUDE-gpt/projects/round_085_20261129_065939/interop-waiver-settlement/tests/gold/cases.jsonl",
+  "total_cases": 66,
+  "roles": [
+    "医保办对账岗",
+    "财务科结算岗"
+  ],
+  "annotation_group_sizes": {
+    "医保办对账岗": 66,
+    "财务科结算岗": 66
+  },
+  "agreement_rate": 0.9394,
+  "conflict_count": 4,
+  "conflict_breakdown": {
+    "verdict_disagreement+basis_disagreement": 3,
+    "verdict_disagreement": 1
+  },
+  "conflict_case_ids": [
+    "GOLD-0063",
+    "GOLD-0064",
+    "GOLD-0065",
+    "GOLD-0066"
+  ],
+  "basis_coverage": {
+    "both_recorded": 66,
+    "one_recorded": 0,
+    "neither_recorded": 0
+  },
+  "judgement_set": {
+    "count": 62,
+    "negative_count": 32,
+    "negative_ratio": 0.5161,
+    "verdict_distribution": {
+      "一致": 24,
+      "命中第十九条": 6,
+      "不可判定": 24,
+      "有差异": 8
+    },
+    "case_ids": [
+      "GOLD-0001",
+      "GOLD-0002",
+      "GOLD-0003",
+      "GOLD-0004",
+      "GOLD-0005",
+      "GOLD-0006",
+      "GOLD-0007",
+      "GOLD-0008",
+      "GOLD-0009",
+      "GOLD-0010",
+      "GOLD-0011",
+      "GOLD-0012",
+      "GOLD-0013",
+      "GOLD-0014",
+      "GOLD-0015",
+      "GOLD-0016",
+      "GOLD-0017",
+      "GOLD-0018",
+      "GOLD-0019",
+      "GOLD-0020",
+      "GOLD-0021",
+      "GOLD-0022",
+      "GOLD-0023",
+      "GOLD-0024",
+      "GOLD-0025",
+      "GOLD-0026",
+      "GOLD-0027",
+      "GOLD-0028",
+      "GOLD-0029",
+      "GOLD-0030",
+      "GOLD-0031",
+      "GOLD-0032",
+      "GOLD-0033",
+      "GOLD-0034",
+      "GOLD-0035",
+      "GOLD-0036",
+      "GOLD-0037",
+      "GOLD-0038",
+      "GOLD-0039",
+      "GOLD-0040",
+      "GOLD-0041",
+      "GOLD-0042",
+      "GOLD-0043",
+      "GOLD-0044",
+      "GOLD-0045",
+      "GOLD-0046",
+      "GOLD-0047",
+      "GOLD-0048",
+      "GOLD-0049",
+      "GOLD-0050",
+      "GOLD-0051",
+      "GOLD-0052",
+      "GOLD-0053",
+      "GOLD-0054",
+      "GOLD-0055",
+      "GOLD-0056",
+      "GOLD-0057",
+      "GOLD-0058",
+      "GOLD-0059",
+      "GOLD-0060",
+      "GOLD-0061",
+      "GOLD-0062"
+    ]
+  },
+  "fixture_flag_crosscheck": {
+    "fixture_flagged": 4,
+    "derived": 4,
+    "consistent": true,
+    "only_in_fixture": [],
+    "only_derived": []
+  }
+}

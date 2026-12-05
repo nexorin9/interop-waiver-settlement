@@ -1,0 +1,52 @@
+{
+  "version": "CAT-EX-A",
+  "effective_date": "2026-01-01",
+  "fetched_at": "2026-01-01T00:00:00+08:00",
+  "source": "区域平台互认目录快照（合成批次的离线副本；生成器不联网，内容随脚本写死）",
+  "items": [
+    {
+      "project_code": "PRJ-EX-001",
+      "name": "示例胸部CT平扫",
+      "hr_flag": true,
+      "scope": [
+        "H-EXEMPLAR-01",
+        "H-EXEMPLAR-02"
+      ],
+      "waiver_ratio": 1,
+      "mapped_insurance_code": "EX-INS-001"
+    },
+    {
+      "project_code": "PRJ-EX-002",
+      "name": "示例血常规五分类",
+      "hr_flag": true,
+      "scope": [
+        "H-EXEMPLAR-01",
+        "H-EXEMPLAR-02"
+      ],
+      "waiver_ratio": 1,
+      "mapped_insurance_code": "EX-INS-002"
+    },
+    {
+      "project_code": "PRJ-EX-003",
+      "name": "示例未参加质量评价项目",
+      "hr_flag": false,
+      "scope": [
+        "H-EXEMPLAR-01",
+        "H-EXEMPLAR-02"
+      ],
+      "waiver_ratio": 1,
+      "mapped_insurance_code": "EX-INS-003"
+    },
+    {
+      "project_code": "PRJ-EX-004",
+      "name": "示例腹部超声",
+      "hr_flag": true,
+      "scope": [
+        "H-EXEMPLAR-01",
+        "H-EXEMPLAR-02"
+      ],
+      "waiver_ratio": 0.5,
+      "mapped_insurance_code": "EX-INS-004"
+    }
+  ]
+}

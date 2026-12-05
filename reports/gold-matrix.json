@@ -1,0 +1,433 @@
+{
+  "module": "gold-matrix",
+  "rules": "R1–R12（全判定内核汇流）",
+  "generated_from": "tests/gold/cases.jsonl",
+  "cases": "tests/gold/cases.jsonl",
+  "cases_sha256": "4e9f9f2d277056482c86fcd70c5488e8a45266b0034d51ed17b418ddb5d57030",
+  "thresholds_file": "tests/gold/thresholds.json",
+  "thresholds_version": "2026-11-29",
+  "axis": {
+    "positive_class": [
+      "有差异",
+      "不可判定"
+    ],
+    "positive_class_label": "需人工处置——须对账岗 + 财务科结算岗双人逐条确认后才可提交",
+    "negative_class": [
+      "一致",
+      "命中第十九条"
+    ],
+    "negative_class_label": "可直接进入提交路径——命中第十九条为合法收费且证据已留痕，按 spec 不另需双人确认",
+    "rationale": "本产品最终只把批次分成两拨：一拨要人来看，一拨可以直接提交。医保办真正要回答的问题是「这一条我能不能不看就提交」，所以正类取「需人工处置」。四态完整的 4×4 混淆矩阵与逐类 one-vs-rest 指标同时落进报告，不藏。"
+  },
+  "totals": {
+    "cases": 66,
+    "judgement_set": 62,
+    "conflict_pending_review": 4,
+    "registered_label_inconsistencies": 1,
+    "negative_ratio": 0.5161
+  },
+  "metrics": {
+    "precision": {
+      "value": 0.9697,
+      "numerator": 32,
+      "denominator": 33,
+      "undefined_reason": null
+    },
+    "recall": {
+      "value": 1,
+      "numerator": 32,
+      "denominator": 32,
+      "undefined_reason": null
+    },
+    "abstention_rate": {
+      "value": 0.3871,
+      "numerator": 24,
+      "denominator": 62,
+      "undefined_reason": null
+    },
+    "false_accept_on_undetermined": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 24,
+      "undefined_reason": null
+    }
+  },
+  "confusion": {
+    "classes": [
+      "一致",
+      "有差异",
+      "不可判定",
+      "命中第十九条"
+    ],
+    "matrix": [
+      [
+        23,
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        24,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6
+      ]
+    ],
+    "pairs": [
+      {
+        "expected": "一致",
+        "actual": "一致",
+        "count": 23,
+        "case_ids": [
+          "GOLD-0001",
+          "GOLD-0002",
+          "GOLD-0003",
+          "GOLD-0004",
+          "GOLD-0005",
+          "GOLD-0006",
+          "GOLD-0007",
+          "GOLD-0008",
+          "GOLD-0009",
+          "GOLD-0010",
+          "GOLD-0011",
+          "GOLD-0012",
+          "GOLD-0013",
+          "GOLD-0014",
+          "GOLD-0015",
+          "GOLD-0016",
+          "GOLD-0017",
+          "GOLD-0018",
+          "GOLD-0020",
+          "GOLD-0021",
+          "GOLD-0022",
+          "GOLD-0023",
+          "GOLD-0024"
+        ],
+        "kind": "match"
+      },
+      {
+        "expected": "一致",
+        "actual": "有差异",
+        "count": 1,
+        "case_ids": [
+          "GOLD-0019"
+        ],
+        "kind": "mismatch"
+      },
+      {
+        "expected": "一致",
+        "actual": "不可判定",
+        "count": 0,
+        "case_ids": [],
+        "kind": "mismatch"
+      },
+      {
+        "expected": "一致",
+        "actual": "命中第十九条",
+        "count": 0,
+        "case_ids": [],
+        "kind": "mismatch"
+      },
+      {
+        "expected": "有差异",
+        "actual": "一致",
+        "count": 0,
+        "case_ids": [],
+        "kind": "mismatch"
+      },
+      {
+        "expected": "有差异",
+        "actual": "有差异",
+        "count": 8,
+        "case_ids": [
+          "GOLD-0049",
+          "GOLD-0050",
+          "GOLD-0051",
+          "GOLD-0052",
+          "GOLD-0059",
+          "GOLD-0060",
+          "GOLD-0061",
+          "GOLD-0062"
+        ],
+        "kind": "match"
+      },
+      {
+        "expected": "有差异",
+        "actual": "不可判定",
+        "count": 0,
+        "case_ids": [],
+        "kind": "mismatch"
+      },
+      {
+        "expected": "有差异",
+        "actual": "命中第十九条",
+        "count": 0,
+        "case_ids": [],
+        "kind": "mismatch"
+      },
+      {
+        "expected": "不可判定",
+        "actual": "一致",
+        "count": 0,
+        "case_ids": [],
+        "kind": "mismatch"
+      },
+      {
+        "expected": "不可判定",
+        "actual": "有差异",
+        "count": 0,
+        "case_ids": [],
+        "kind": "mismatch"
+      },
+      {
+        "expected": "不可判定",
+        "actual": "不可判定",
+        "count": 24,
+        "case_ids": [
+          "GOLD-0031",
+          "GOLD-0032",
+          "GOLD-0033",
+          "GOLD-0034",
+          "GOLD-0035",
+          "GOLD-0036",
+          "GOLD-0037",
+          "GOLD-0038",
+          "GOLD-0039",
+          "GOLD-0040",
+          "GOLD-0041",
+          "GOLD-0042",
+          "GOLD-0043",
+          "GOLD-0044",
+          "GOLD-0045",
+          "GOLD-0046",
+          "GOLD-0047",
+          "GOLD-0048",
+          "GOLD-0053",
+          "GOLD-0054",
+          "GOLD-0055",
+          "GOLD-0056",
+          "GOLD-0057",
+          "GOLD-0058"
+        ],
+        "kind": "match"
+      },
+      {
+        "expected": "不可判定",
+        "actual": "命中第十九条",
+        "count": 0,
+        "case_ids": [],
+        "kind": "mismatch"
+      },
+      {
+        "expected": "命中第十九条",
+        "actual": "一致",
+        "count": 0,
+        "case_ids": [],
+        "kind": "mismatch"
+      },
+      {
+        "expected": "命中第十九条",
+        "actual": "有差异",
+        "count": 0,
+        "case_ids": [],
+        "kind": "mismatch"
+      },
+      {
+        "expected": "命中第十九条",
+        "actual": "不可判定",
+        "count": 0,
+        "case_ids": [],
+        "kind": "mismatch"
+      },
+      {
+        "expected": "命中第十九条",
+        "actual": "命中第十九条",
+        "count": 6,
+        "case_ids": [
+          "GOLD-0025",
+          "GOLD-0026",
+          "GOLD-0027",
+          "GOLD-0028",
+          "GOLD-0029",
+          "GOLD-0030"
+        ],
+        "kind": "match"
+      }
+    ],
+    "row_totals": [
+      24,
+      8,
+      24,
+      6
+    ],
+    "col_totals": [
+      23,
+      9,
+      24,
+      6
+    ]
+  },
+  "per_class": {
+    "一致": {
+      "support": 24,
+      "predicted": 23,
+      "tp": 23,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.9583,
+      "f1": 0.9787
+    },
+    "有差异": {
+      "support": 8,
+      "predicted": 9,
+      "tp": 8,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.8889,
+      "recall": 1,
+      "f1": 0.9412
+    },
+    "不可判定": {
+      "support": 24,
+      "predicted": 24,
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    "命中第十九条": {
+      "support": 6,
+      "predicted": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    }
+  },
+  "gate": {
+    "passed": true,
+    "metrics": [
+      {
+        "metric": "precision",
+        "label": "precision（需人工处置的判准率）",
+        "value": 0.9697,
+        "threshold": 0.9,
+        "direction": "gte",
+        "comparison": "≥",
+        "passed": true,
+        "shortfall": 0,
+        "note": null,
+        "definition": "被本产品判为需人工处置的样例中，人工标注也判为需人工处置的比例（TP / (TP + FP)）。",
+        "rationale": "衡量「不浪费医保办的时间」：误报太多，医保办会绕过工具回到 Excel 透视表，这套系统就白做了。"
+      },
+      {
+        "metric": "recall",
+        "label": "recall（需人工处置的查全率）",
+        "value": 1,
+        "threshold": 0.85,
+        "direction": "gte",
+        "comparison": "≥",
+        "passed": true,
+        "shortfall": 0,
+        "note": null,
+        "definition": "人工标注判为需人工处置的样例中，被本产品抓到的比例（TP / (TP + FN)）。",
+        "rationale": "衡量「不漏掉要追的钱」：漏掉一条「有差异」就是本院多收的那部分钱没人追；漏掉一条「不可判定」就是一笔没人签过的减免被提交上去。"
+      },
+      {
+        "metric": "abstention_rate",
+        "label": "拒判率（判不可判定的占比）",
+        "value": 0.3871,
+        "threshold": 0.15,
+        "direction": "gte",
+        "comparison": "≥",
+        "passed": true,
+        "shortfall": 0,
+        "note": null,
+        "definition": "被本产品判为「不可判定」的样例占通过判定集的比例。",
+        "rationale": "下限而非上限：产品必须认出「这批判不了」的样例并挂起等人补；一路判到底，等于把判不了的当成没问题的提交上去。这条下限专门卡住「什么都判不可判定」和「什么都敢判」两种偷懒。"
+      },
+      {
+        "metric": "false_accept_on_undetermined",
+        "label": "false_accept_on_undetermined（不可判定被当成一致）",
+        "value": 0,
+        "threshold": 0,
+        "direction": "lte",
+        "comparison": "≤",
+        "passed": true,
+        "shortfall": 0,
+        "note": null,
+        "definition": "人工标注「不可判定」却被本产品判成「一致」的样例条数。",
+        "rationale": "零容忍红线：把判不了的当成没问题的，是本产品唯一会直接把错减免提交上去的错误。它是 precision 失败集合里最坏的一个子集，单独设零门槛，不允许被平均掉。"
+      }
+    ],
+    "failed_metrics": []
+  },
+  "errors": [
+    {
+      "case_id": "GOLD-0019",
+      "category": "consistent_clean",
+      "expected_verdict": "一致",
+      "actual_verdict": "有差异",
+      "expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "actual_basis_clauses": [
+        "国卫医发〔2022〕6号 第二十八条",
+        "国卫医发〔2022〕6号 第十三条",
+        "医保办发〔2021〕34号",
+        "医保结算清单字段规范 §1"
+      ],
+      "basis_missing": [],
+      "source_line_no": 30,
+      "catalog_version": "2026-Q1",
+      "rules": [
+        "R4",
+        "R7",
+        "R2b",
+        "R5",
+        "R6"
+      ],
+      "error_codes": [],
+      "reasons": [
+        "本院申报减免额与实收不符：原价 220.00 − 实收 20.01 = 199.99，本院申报减免 219.99，差 20.00 元",
+        "项目 PRJ-CT-CHEST 在互认目录 2026-Q1 内、带 HR 标志，互认范围覆盖本机构 H000000000000010",
+        "必填口径齐全：入站交付文件 7 项、出站结算清单 31 项均已填报（缺失不等于 0 的口径下无空项）",
+        "减免后个人负担自洽：金额合计 20.01 = 医保统筹基金支付 0.00 + 补充医疗保险支付 0.00 + 医疗救助支付 0.00 + 个人负担 20.01",
+        "个人负担分解亦平：个人负担 20.01 = 其他支付 0.00 + 个人支付 20.01",
+        "14 类费用求和 20.01 = 分类金额合计 20.01（0.01 元容差内）"
+      ],
+      "is_negative": false,
+      "registered": true,
+      "registration": {
+        "kind": "sample_value_inconsistent_with_its_own_note",
+        "status": "pending_department_review",
+        "evidence": "样例说明写「容差内边界：应收口径差 0.01 元（1 分）判一致；差 0.02 元（2 分）判有差异」，但样例数值为 原价 22000 / 申报减免 21999 / 实收 2001 → 原价 − 实收 = 19999，与申报减免 21999 相差 2000 分（20 元），远超 0.01 元容差；若申报减免为 20000，则差额恰为 1 分，与说明一致。同族样例 GOLD-0061（减免 22000 / 实收 2000）与 GOLD-0062（减免 21998 / 实收 2002）的差额同为 2000 分，人工标注均为「有差异」。"
+      },
+      "note": "容差内边界：应收口径差 0.01 元（1 分）判一致；差 0.02 元（2 分）判有差异"
+    }
+  ],
+  "diagnostics": {
+    "false_clear_on_difference": 0,
+    "false_clear_on_refuse": 0,
+    "case_eval_errors": 0,
+    "basis_clause_coverage": 62,
+    "new_disagreement_count": 0
+  }
+}

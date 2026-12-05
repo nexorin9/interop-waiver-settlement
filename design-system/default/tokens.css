@@ -1,0 +1,272 @@
+/* =============================================================================
+ * 检查检验互认减免结算系统 · 设计令牌（单一真源）
+ * ---------------------------------------------------------------------------
+ * 硬约束：uis/UI_BASELINE.md
+ *   1. 令牌先行 —— 颜色 / 字号 / 间距 / 圆角 / 阴影 / 动效时长一律走 var(--*)；
+ *      源码中允许的裸值只有 0、1px（hairline）、100%。
+ *   2. 一屏一个主角 —— 主屏主角是步骤轨迹条，核对表次之，主按钮每屏仅一个。
+ *   3. 七态齐备 —— 默认 / 悬停 / 按下 / 焦点可见 / 禁用 / 加载 / 空与错。
+ *
+ * 定稿依据：docs/ui-stack.md 决策二 §0（已否决自动生成的暖陶土主题）+
+ * UI_BASELINE 第二 / 三 / 四 / 五 / 六节。
+ *
+ * 字体策略：院内网离线部署，只用系统中文栈，不引 CDN、不引需要联网加载的中文字体。
+ * 颜色策略：主色取机构识别色系深青 #0F766E；语义四色（成功 / 警告 / 危险 / 提示）
+ *           各司其职，不新增第 5 个语义色；状态一律「图标 + 文字 + 颜色」三重编码，
+ *           不靠颜色单独承载含义（WCAG 1.4.1）。
+ * ============================================================================= */
+
+:root {
+  /* ---------------------------------------------------------------------------
+   * 一、中性层（先建中性层，再谈主色 —— UI_BASELINE 第四节）
+   * ------------------------------------------------------------------------ */
+  --color-bg-page: #F7F8F8;          /* 页面底：比纯白柔和，长时间看不刺眼 */
+  --color-bg-card: #FFFFFF;          /* 卡片底：靠 hairline 与轻阴影分层，不靠大色块 */
+  --color-bg-subtle: #F1F3F5;        /* 次级面：表头、抽屉底、骨架块 */
+  --color-bg-hover: #EDF0F2;         /* 行悬停 */
+  --color-bg-selected: #E3F2F0;      /* 选中态（主色浅底，与悬停可区分） */
+  --color-border: #E3E7EA;           /* 分隔线 1px */
+  --color-border-strong: #C9D0D6;    /* 强分隔：表头下沿、抽屉边缘 */
+
+  --color-text-primary: #1A1F24;     /* 主文字，不用纯黑 */
+  --color-text-secondary: #5B6670;   /* 次要文字：说明、时间、来源 */
+  --color-text-placeholder: #98A2AC; /* 仅 placeholder 与禁用态 */
+  --color-text-inverse: #FFFFFF;     /* 深底上的文字 */
+  --color-overlay: rgba(26, 31, 36, 0.45); /* 模态遮罩：压暗背景，不压暗对话框 */
+
+  /* ---------------------------------------------------------------------------
+   * 二、主色（一个）—— 只用于主按钮、选中态、焦点环、关键数据
+   * ------------------------------------------------------------------------ */
+  --color-primary: #0F766E;          /* 深青绿：医院机构识别色系 */
+  --color-primary-hover: #0B5F59;
+  --color-primary-active: #094A45;
+  --color-on-primary: #FFFFFF;
+  --color-primary-subtle: #E3F2F0;  /* 主色浅底：选中行、标签底 */
+  --color-ring: #0F766E;             /* 焦点环颜色，与主色同值 */
+
+  /* ---------------------------------------------------------------------------
+   * 三、语义四色（状态专用，不得挪作装饰）
+   * ------------------------------------------------------------------------ */
+  --color-success: #067647;          /* 通过、已闭环 */
+  --color-success-hover: #055E39;
+  --color-on-success: #FFFFFF;
+  --color-success-subtle: #E8F5EE;
+
+  --color-warning: #B54708;          /* 待确认、临界 */
+  --color-warning-hover: #943C06;
+  --color-on-warning: #FFFFFF;
+  --color-warning-subtle: #FBF0E5;
+
+  --color-danger: #B42318;           /* 违规、失败、必须处理 */
+  --color-danger-hover: #961C13;
+  --color-on-danger: #FFFFFF;
+  --color-danger-subtle: #FDECEA;
+
+  --color-info: #175CD3;             /* 提示、说明 */
+  --color-info-hover: #1349AC;
+  --color-on-info: #FFFFFF;
+  --color-info-subtle: #EAF1FE;
+
+  /* ---------------------------------------------------------------------------
+   * 四、四态结论色（结论 = 语义四色 + 中性，不新增第 5 个语义色）
+   * 一致 → 成功；有差异 → 警告；不可判定 → 中性；命中第十九条 → 提示
+   * ------------------------------------------------------------------------ */
+  --verdict-match: var(--color-success);             /* 一致 */
+  --verdict-match-surface: var(--color-success-subtle);
+  --verdict-diff: var(--color-warning);              /* 有差异：待双人确认 */
+  --verdict-diff-surface: var(--color-warning-subtle);
+  --verdict-undecidable: var(--color-text-secondary); /* 不可判定：不占语义色 */
+  --verdict-undecidable-surface: var(--color-bg-subtle);
+  --verdict-refuse: var(--color-info);               /* 命中第十九条：可重新检查并据实收费 */
+  --verdict-refuse-surface: var(--color-info-subtle);
+
+  /* ---------------------------------------------------------------------------
+   * 五、步骤轨迹五态（跳过 ≠ 失败：跳过是本批不适用，失败是本批出了问题）
+   * ------------------------------------------------------------------------ */
+  --step-done: var(--color-success);
+  --step-done-surface: var(--color-success-subtle);
+  --step-running: var(--color-primary);
+  --step-running-surface: var(--color-primary-subtle);
+  --step-skipped: var(--color-text-secondary);      /* 虚线边 + 灰度图标，与失败一眼可分 */
+  --step-skipped-surface: var(--color-bg-subtle);
+  --step-failed: var(--color-danger);
+  --step-failed-surface: var(--color-danger-subtle);
+  --step-timeout: var(--color-warning);
+  --step-timeout-surface: var(--color-warning-subtle);
+
+  /* ---------------------------------------------------------------------------
+   * 六、批次状态色（固定词表：pending / running / held / submitted /
+   *              receipted / archived / failed）
+   * ------------------------------------------------------------------------ */
+  --batch-pending: var(--color-text-secondary);
+  --batch-running: var(--color-primary);
+  --batch-held: var(--color-warning);               /* 待人工确认 */
+  --batch-submitted: var(--color-info);
+  --batch-receipted: var(--color-success);
+  --batch-archived: var(--color-text-secondary);
+  --batch-failed: var(--color-danger);
+
+  /* ---------------------------------------------------------------------------
+   * 七、字体族（系统中文栈，院内网离线可用）
+   * ------------------------------------------------------------------------ */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC",
+               "HarmonyOS Sans SC", "Source Han Sans SC", "Microsoft YaHei",
+               system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Courier New", monospace;
+  --font-heading: var(--font-sans);   /* 中文标题不换字体族，只换字号与字重 */
+
+  /* ---------------------------------------------------------------------------
+   * 八、字号阶梯（基数 14；Web 端一律 rem，不写 px 字号）
+   * ------------------------------------------------------------------------ */
+  --text-2xs: 0.6875rem;   /* 11px 辅助标记、单位、图表轴标签 */
+  --text-xs: 0.75rem;      /* 12px 表头、辅助说明、标签 */
+  --text-sm: 0.8125rem;    /* 13px 表格正文、紧凑列表 */
+  --text-base: 0.875rem;   /* 14px 正文、表单、按钮 */
+  --text-lg: 1rem;         /* 16px 区块标题、强调正文 */
+  --text-xl: 1.25rem;      /* 20px 页面内小节标题 */
+  --text-2xl: 1.625rem;    /* 26px 页面主标题 */
+  --text-3xl: 2rem;        /* 32px 概览数字 */
+
+  --leading-tight: 1.25;   /* 标题 */
+  --leading-normal: 1.5;   /* 正文 */
+  --leading-table: 1.35;   /* 表格 */
+  --leading-figure: 1.1;   /* 数字卡片 */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600; /* 700 以上在中文里会糊，不用 */
+
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em;
+
+  /* ---------------------------------------------------------------------------
+   * 九、间距栅格（4 为基数，8 为主格）
+   * ------------------------------------------------------------------------ */
+  --space-0: 0;
+  --space-1: 4px;          /* 图标与文字间距 */
+  --space-2: 8px;          /* 相邻控件、紧凑单元格 */
+  --space-3: 12px;         /* 表单行内间距 */
+  --space-4: 16px;         /* 卡片内边距、常规区块间距 */
+  --space-5: 20px;         /* 宽松内边距、页面边距 */
+  --space-6: 24px;         /* 区块之间 */
+  --space-8: 32px;         /* 大区块之间 */
+  --space-10: 40px;        /* 页面顶部留白 */
+
+  /* ---------------------------------------------------------------------------
+   * 十、圆角（按钮 6px；卡片 / 浮层 / 模态三级）
+   * ------------------------------------------------------------------------ */
+  --radius-sm: 4px;        /* 徽标、标签、输入框 */
+  --radius-md: 6px;        /* 按钮、卡片 */
+  --radius-lg: 10px;       /* 抽屉、浮层 */
+  --radius-pill: 999px;    /* 胶囊标签 */
+
+  /* ---------------------------------------------------------------------------
+   * 十一、阴影（分层靠 hairline + 轻阴影，不靠大色块）
+   * ------------------------------------------------------------------------ */
+  --shadow-none: none;
+  --shadow-card: 0 1px 2px rgba(26, 31, 36, 0.06);
+  --shadow-raised: 0 2px 8px rgba(26, 31, 36, 0.10);
+  --shadow-modal: 0 8px 24px rgba(26, 31, 36, 0.16);
+
+  /* ---------------------------------------------------------------------------
+   * 十二、动效（四档时长，用在三处以内；位移不超过 24px）
+   * ------------------------------------------------------------------------ */
+  --dur-1: 120ms;          /* 按钮按下、勾选框、开关 */
+  --dur-2: 180ms;          /* 行悬停、tooltip 展开 */
+  --dur-3: 240ms;          /* 抽屉进出、轨迹条进度 */
+  --dur-4: 320ms;          /* 路由切换、视图过渡 */
+  /* 加载指示器（不是装饰动效，是「还在算」的反馈）：
+     旋转一圈 1.2s、骨架呼吸 1.6s。写进令牌是为了「时长一律走令牌」
+     这条纪律没有例外，也不为了少写两个变量破例。 */
+  --dur-spin: 1.2s;        /* 旋转加载图标 */
+  --dur-pulse: 1.6s;       /* 骨架屏呼吸 */
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: ease-in-out;
+
+  /* ---------------------------------------------------------------------------
+   * 十三、焦点环（2px 主色描边 + 2px offset；禁止 outline:none 了事）
+   * ------------------------------------------------------------------------ */
+  --ring-width: 2px;
+  --ring-offset: 2px;
+
+  /* ---------------------------------------------------------------------------
+   * 十四、布局尺寸（企业中后台：左侧栏 240px，内容区自适应）
+   * ------------------------------------------------------------------------ */
+  --sidebar-width: 240px;
+  --content-max: 1280px;
+  --drawer-width: 360px;
+  --row-height: 36px;             /* 表格标准行高 */
+  --row-height-compact: 32px;     /* 紧凑行高 */
+  --row-height-clickable: 44px;   /* 可点击行 */
+  --header-height: 40px;          /* 表头高度 */
+  --table-viewport-height: 420px; /* 核对表滚动视口高度（粘性表头在容器内吸顶） */
+  --control-height-sm: 32px;      /* 按钮三档：32 / 36 / 44 */
+  --control-height-md: 36px;
+  --control-height-lg: 44px;
+  --ledger-min-width: 1180px;     /* 核对表 13 列并排的最小表宽（不足则横向滚，不压扁数字列） */
+  --ledger-text-max-width: 320px; /* 依据条款 / 依据原文等长文本列的截断宽度 */
+
+  /* ---------------------------------------------------------------------------
+   * 十五、层级
+   * ------------------------------------------------------------------------ */
+  --z-sticky: 10;
+  --z-drawer: 100;
+  --z-modal: 200;
+  --z-toast: 300;
+}
+
+/* =============================================================================
+ * 基础工具类
+ * ============================================================================= */
+
+/* 数值列：金额、比例、计数、序号一律等宽数字并右对齐 */
+.t-number {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  text-align: right;
+}
+
+/* 批次号、幂等键、回执号、目录版本号：等宽字体，便于人工逐位比对 */
+.t-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 焦点环：交互元素统一挂这一类，保证 :focus-visible 可见 */
+.focus-ring:focus-visible,
+.focus-ring:focus {
+  outline: var(--ring-width) solid var(--color-ring);
+  outline-offset: var(--ring-offset);
+  border-radius: var(--radius-sm);
+}
+
+/* 长文本截断（表格单元格，配合 title 提示） */
+.t-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =============================================================================
+ * 降级：用户偏好减少动效时，四档时长归零，只保留透明度变化
+ * ============================================================================= */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-1: 0ms;
+    --dur-2: 0ms;
+    --dur-3: 0ms;
+    --dur-4: 0ms;
+    --dur-spin: 0ms;
+    --dur-pulse: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

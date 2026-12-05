@@ -1,0 +1,194 @@
+{
+  "module": "entity",
+  "rule": "R8",
+  "rule_name": "机构实体绑定（主键字典）",
+  "rule_basis": [
+    "国卫医发〔2022〕6号 第十五条",
+    "医保发〔2019〕55号 附件"
+  ],
+  "source": "tests/gold/cases.jsonl",
+  "catalog_dir": "tests/gold/catalog",
+  "catalog_versions": [
+    "2026-Q1",
+    "2025-Q4"
+  ],
+  "totals": {
+    "cases": 66,
+    "judgement_set": 62,
+    "conflict_pending_review": 4
+  },
+  "counts": {
+    "hit": 58,
+    "orphan": 3,
+    "undetermined": 1
+  },
+  "counts_all_cases": {
+    "hit": 62,
+    "orphan": 3,
+    "undetermined": 1
+  },
+  "orphan_cases": [
+    {
+      "case_id": "GOLD-0053",
+      "source_line_no": 64,
+      "status": "orphan",
+      "missing_keys": [
+        "institution_code"
+      ],
+      "mapping_status": null,
+      "missing_mapping": null,
+      "mapping_candidates": [],
+      "reason": "实体键缺失：机构编码（本条挂起，不参与结算）",
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "basis_agrees_with_gold": true
+    },
+    {
+      "case_id": "GOLD-0054",
+      "source_line_no": 65,
+      "status": "orphan",
+      "missing_keys": [
+        "project_code"
+      ],
+      "mapping_status": null,
+      "missing_mapping": null,
+      "mapping_candidates": [],
+      "reason": "实体键缺失：项目编码（本条挂起，不参与结算）",
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "basis_agrees_with_gold": true
+    },
+    {
+      "case_id": "GOLD-0055",
+      "source_line_no": 66,
+      "status": "orphan",
+      "missing_keys": [
+        "catalog_version"
+      ],
+      "mapping_status": null,
+      "missing_mapping": null,
+      "mapping_candidates": [],
+      "reason": "实体键缺失：互认目录版本（本条挂起，不参与结算）",
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "basis_agrees_with_gold": true
+    }
+  ],
+  "undetermined_cases": [
+    {
+      "case_id": "GOLD-0056",
+      "source_line_no": 67,
+      "status": "undetermined",
+      "missing_keys": [],
+      "mapping_status": "missing_mapping",
+      "missing_mapping": "目录码 PRJ-LAB-URATE → 医保编码（互认目录版本 2026-Q1）",
+      "mapping_candidates": [],
+      "reason": "目录码 PRJ-LAB-URATE 在互认目录 2026-Q1 内的「目录码 → 医保编码」映射未维护，无法确认本院收费行用的是哪一套编码",
+      "basis_clauses": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十五条",
+        "医保发〔2019〕55号 附件"
+      ],
+      "basis_agrees_with_gold": true
+    }
+  ],
+  "conflict_cases": [
+    {
+      "case_id": "GOLD-0063",
+      "source_line_no": 74,
+      "status": "bound",
+      "missing_keys": [],
+      "mapping_status": "project_not_in_catalog",
+      "missing_mapping": null,
+      "mapping_candidates": [],
+      "reason": "项目 PRJ-EX-999 不在互认目录 2026-Q1 内（目录符合性由目录模块判定）",
+      "basis_clauses": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十三条",
+        "国卫医发〔2022〕6号 第十五条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0064",
+      "source_line_no": 75,
+      "status": "bound",
+      "missing_keys": [],
+      "mapping_status": "resolved",
+      "missing_mapping": null,
+      "mapping_candidates": [],
+      "reason": "目录码 PRJ-LAB-CBC → 医保编码 010101001（互认目录版本 2026-Q1）",
+      "basis_clauses": [],
+      "gold_expected_verdict": "不可判定",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第十九条"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0065",
+      "source_line_no": 76,
+      "status": "bound",
+      "missing_keys": [],
+      "mapping_status": "resolved",
+      "missing_mapping": null,
+      "mapping_candidates": [],
+      "reason": "目录码 PRJ-LAB-LFT → 医保编码 010102001（互认目录版本 2026-Q1）",
+      "basis_clauses": [],
+      "gold_expected_verdict": "有差异",
+      "gold_expected_basis": [
+        "医保办发〔2021〕34号"
+      ],
+      "basis_agrees_with_gold": null
+    },
+    {
+      "case_id": "GOLD-0066",
+      "source_line_no": 77,
+      "status": "bound",
+      "missing_keys": [],
+      "mapping_status": "resolved",
+      "missing_mapping": null,
+      "mapping_candidates": [],
+      "reason": "目录码 PRJ-CT-CHEST → 医保编码 030101001（互认目录版本 2026-Q1）",
+      "basis_clauses": [],
+      "gold_expected_verdict": "一致",
+      "gold_expected_basis": [
+        "国卫医发〔2022〕6号 第二十八条"
+      ],
+      "basis_agrees_with_gold": null
+    }
+  ],
+  "duplicate_groups": [],
+  "checks": {
+    "every_orphan_names_missing_key": true,
+    "every_undetermined_names_missing_mapping": true,
+    "basis_agrees_with_gold": true,
+    "counts_sum_to_judgement_set": true
+  }
+}

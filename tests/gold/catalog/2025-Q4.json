@@ -1,0 +1,71 @@
+{
+  "version": "2025-Q4",
+  "effective_date": "2025-10-01",
+  "source": "人工转录的互认项目清单节选（脱敏），用于金标准夹具；与 2026-Q1 同源不同版本，验证「目录版本随批次冻结、不得用当前版本代算」",
+  "items": [
+    {
+      "project_code": "PRJ-CT-CHEST",
+      "name": "常规胸部CT平扫",
+      "hr_flag": true,
+      "scope": [],
+      "waiver_ratio": 1,
+      "mapped_insurance_code": "030101001"
+    },
+    {
+      "project_code": "PRJ-MRI-BRAIN",
+      "name": "头颅MRI平扫",
+      "hr_flag": true,
+      "scope": [],
+      "waiver_ratio": 1,
+      "mapped_insurance_code": "030201001"
+    },
+    {
+      "project_code": "PRJ-US-ABD",
+      "name": "腹部超声检查",
+      "hr_flag": true,
+      "scope": [],
+      "waiver_ratio": 1,
+      "mapped_insurance_code": "030401001"
+    },
+    {
+      "project_code": "PRJ-LAB-CBC",
+      "name": "血常规检查",
+      "hr_flag": true,
+      "scope": [],
+      "waiver_ratio": 1,
+      "mapped_insurance_code": "010101001"
+    },
+    {
+      "project_code": "PRJ-LAB-LFT",
+      "name": "肝功能检验",
+      "hr_flag": true,
+      "scope": [],
+      "waiver_ratio": 1,
+      "mapped_insurance_code": "010102001"
+    },
+    {
+      "project_code": "PRJ-LAB-URATE",
+      "name": "尿常规检查",
+      "hr_flag": true,
+      "scope": [],
+      "waiver_ratio": 1,
+      "mapped_insurance_code": ""
+    },
+    {
+      "project_code": "PRJ-CT-ENTRY",
+      "name": "增强CT扫描（未参加质量评价）",
+      "hr_flag": false,
+      "scope": [],
+      "waiver_ratio": 0,
+      "mapped_insurance_code": "030101002"
+    },
+    {
+      "project_code": "PRJ-BMD",
+      "name": "骨密度检查",
+      "hr_flag": true,
+      "scope": ["H000000000000020"],
+      "waiver_ratio": 1,
+      "mapped_insurance_code": "030801001"
+    }
+  ]
+}

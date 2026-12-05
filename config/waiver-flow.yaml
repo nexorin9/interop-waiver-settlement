@@ -1,0 +1,162 @@
+# 《互认减免核对流程》定义
+#
+# 结算日主路径：区域平台把互认减免明细投进 inbox/waiver/ → 常驻进程按本文件
+# 声明的步骤顺序跑完 → 产出逐条带原文行号的《互认减免核对表》→ 差异项双人
+# 确认 → 幂等提交区域平台取回执 → 回写院内台账 → 归档。
+#
+# 改流程改本文件，不改代码。定义不合法时服务拒绝加载，并指名违反了哪条
+# 不变量（见 src/workflow/definition.ts 的 DEFINITION_INVARIANTS）。
+#
+# 步骤顺序即业务顺序：先核目录版本（目录不对，后面的结论依据就是错的），
+# 再绑实体、再复算、再分类差异，最后才到人工确认与对外提交。
+#
+# 「跳过 ≠ 失败」：带 `if` 的步骤在**执行前**先求值，条件不成立就记
+# `skipped` 并写明原因——不调用这一步的动作、不计入失败数、不阻断后续步骤。
+# 条件只允许五种算子（写错在加载定义时就被拒，并指名违反了哪条不变量）：
+#   field_exists:字段名    —— 批次上下文里有这个字段（如 his_charge_lines）
+#   verdict_is:结论态      —— 本批结论（取最严重的一态）等于该态
+#   count_gt:N / count_lt:N —— 需人工处置条目数（有差异 + 不可判定）大于 / 小于 N
+#   batch_attr_eq:键:值    —— 批次属性匹配（如 confirm_ok:true）
+
+name: 互认减免核对流程
+description: 区域平台互认减免明细的逐条核对、双人确认与幂等结算
+version: 1
+enabled: true
+
+trigger:
+  on: inbox_file
+  inbox: inbox/waiver
+  match: '*.xlsx'
+
+steps:
+  # 一、目录版本核对：确认本批引用的互认目录版本在区域平台还在。
+  # 该版本被清理时整批不可判定——绝不用当前版本代算（依据错误等于错减免）。
+  - id: catalog_check
+    name: 目录版本核对
+    timeout_secs: 120
+    required: true
+    on_error:
+      - catalog_not_found
+      - source_unreachable
+      - credentials_expired
+    action:
+      kind: check_catalog
+      params:
+        source: regional_platform
+        on_version_missing: undetermined
+
+  # 二、三方绑定：明细 × 院内收费行 × 互认目录，绑不上就是孤儿记录。
+  - id: entity_bind
+    name: 三方绑定
+    timeout_secs: 120
+    required: true
+    depends_on:
+      - catalog_check
+    on_error:
+      - source_unreachable
+      - orphan_entity
+    action:
+      kind: bind_entities
+      params:
+        keys: institution_code,project_code,catalog_version
+
+  # 三、减免复算：按第二十八条口径复算应收与减免。
+  # 院内侧收费行没取到 → 条件不成立 → 这一步跳过（标 skipped，不是 failed），
+  # 轨迹里写明「本步跳过」的原因，其余步骤照跑。
+  - id: waiver_recompute
+    name: 减免复算
+    timeout_secs: 180
+    required: false
+    depends_on:
+      - entity_bind
+    if: 'field_exists:his_charge_lines'
+    on_error:
+      - source_unreachable
+    action:
+      kind: recompute_waiver
+      params:
+        tolerance_cents: 1
+        basis: 国卫医发〔2022〕6号 第二十八条
+
+  # 四、差异分类：归入四态结论（一致 / 有差异 / 不可判定 / 命中第十九条）。
+  - id: diff_classify
+    name: 差异分类
+    timeout_secs: 120
+    required: true
+    depends_on:
+      - entity_bind
+    on_error:
+      - database_error
+    action:
+      kind: classify_diffs
+      params:
+        states: consistent,difference,undetermined,refuse
+
+  # 五、挂起确认：只有「需人工处置条目数 > 0」时才需要确认。
+  # 没有差异项时这一步跳过——跳过不是失败。
+  - id: human_confirm
+    name: 挂起确认
+    timeout_secs: 3600
+    required: false
+    depends_on:
+      - diff_classify
+    if: 'count_gt:0'
+    on_error:
+      - owner_unauthorized
+    action:
+      kind: await_confirmation
+      params:
+        roles: 医保办对账岗,财务科结算岗
+        min_approvals: 2
+
+  # 六、幂等提交：向区域平台提交结算。外发动作，须持有外发权限位。
+  # 只有双人确认通过（confirm_ok=true）才提交——提交不是确认的自动后果。
+  - id: idempotent_submit
+    name: 幂等提交
+    timeout_secs: 120
+    required: false
+    depends_on:
+      - human_confirm
+    if: 'batch_attr_eq:confirm_ok:true'
+    on_error:
+      - owner_unauthorized
+      - source_unreachable
+      - credentials_expired
+      - capacity_exceeded
+    action:
+      kind: submit_settlement
+      params:
+        endpoint: /api/v1/interop/waiver-settlements
+        idempotency_key: batch_no-catalog_version
+        require_elevated_authority: true
+
+  # 七、回执核对：核对回执号与逐条受理结果；部分成功按条落库。
+  - id: receipt_verify
+    name: 回执核对
+    timeout_secs: 60
+    required: false
+    depends_on:
+      - idempotent_submit
+    if: 'field_exists:receipt_no'
+    on_error:
+      - receipt_mismatch
+      - partial_accepted
+    action:
+      kind: verify_receipt
+      params:
+        strict: true
+        per_item_writeback: true
+
+  # 八、归档：批次收尾，审计轨迹只增不改。
+  - id: archive
+    name: 归档
+    timeout_secs: 60
+    required: true
+    depends_on:
+      - receipt_verify
+    on_error:
+      - database_error
+    action:
+      kind: archive_batch
+      params:
+        retain_days: 180
